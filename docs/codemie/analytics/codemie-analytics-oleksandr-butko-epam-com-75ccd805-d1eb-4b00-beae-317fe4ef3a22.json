@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-15T10:07:53.039Z",
+    "rangeLabel": "all",
+    "agents": [
+      "codex"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 17158,
+      "turns": 0,
+      "files": 0,
+      "netLines": 0,
+      "toolCallsTotal": 0,
+      "toolSuccessRate": 0,
+      "totalCostUSD": 0.00831,
+      "cacheReadCostUSD": 0,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "codex",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "oleksandr_butko@epam.com",
+    "periodStart": "2026-11-15T10:07:35.607Z",
+    "periodEnd": "2026-11-15T10:07:52.765Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "75ccd805-d1eb-4b00-beae-317fe4ef3a22",
+      "agentName": "codex",
+      "provider": "ai-run-sso",
+      "title": "",
+      "project": "/Users/liquidnitrogen/Desktop/KPP_LAB1/warranty_and_purchase_manager",
+      "branch": "Unknown",
+      "startTime": 1794737255607,
+      "durationMs": 17158,
+      "turns": 0,
+      "fileOps": 0,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 0,
+      "toolCallsSuccess": 0,
+      "toolCallsFailure": 0,
+      "models": [],
+      "languages": [],
+      "tools": [],
+      "tokens": {
+        "input": 3873,
+        "output": 47,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 3920
+      },
+      "costUSD": 0.00831,
+      "cacheReadCostUSD": 0,
+      "perModelCost": [
+        {
+          "model": "gpt-5.6-terra-2026-07-09",
+          "tokens": {
+            "input": 3873,
+            "output": 47,
+            "cacheRead": 0,
+            "cacheCreation": 0,
+            "cacheCreation1h": 0,
+            "total": 3920
+          },
+          "costUSD": 0.00831,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "/Users/liquidnitrogen/.codex/codemie/home/sessions/2026/11/15/rollout-2026-11-15T12-07-40-01a1dead-48a4-7f52-abee-a7d4df287ee4.jsonl",
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "observedEnd": 1794737272765,
+      "modelTimeline": [
+        {
+          "t": 1794737262775,
+          "model": "gpt-5.6-terra-2026-07-09",
+          "costUSD": 0.00831,
+          "tokens": 3920
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

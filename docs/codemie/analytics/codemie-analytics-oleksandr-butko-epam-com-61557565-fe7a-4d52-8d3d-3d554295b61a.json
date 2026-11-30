@@ -1,0 +1,2570 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-15T16:47:00.617Z",
+    "rangeLabel": "all",
+    "agents": [
+      "codex"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 10999730,
+      "turns": 192,
+      "files": 0,
+      "netLines": 0,
+      "toolCallsTotal": 192,
+      "toolSuccessRate": 83.9,
+      "totalCostUSD": 23.398521199999998,
+      "cacheReadCostUSD": 19.905399199999998,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "codex",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "oleksandr_butko@epam.com",
+    "periodStart": "2026-11-15T13:43:40.423Z",
+    "periodEnd": "2026-11-15T16:47:00.153Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "61557565-fe7a-4d52-8d3d-3d554295b61a",
+      "agentName": "codex",
+      "provider": "ai-run-sso",
+      "title": "",
+      "project": "/Users/liquidnitrogen/Desktop/KPP_LAB1/warranty_and_purchase_manager",
+      "branch": "lab5/prompts-and-report",
+      "startTime": 1794750220423,
+      "durationMs": 10999730,
+      "turns": 192,
+      "fileOps": 0,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 192,
+      "toolCallsSuccess": 161,
+      "toolCallsFailure": 31,
+      "models": [
+        "gpt-6-sol"
+      ],
+      "languages": [],
+      "tools": [
+        {
+          "toolName": "exec_command",
+          "totalCalls": 166,
+          "successCount": 136,
+          "failureCount": 30,
+          "successRate": 81.92771084337349
+        },
+        {
+          "toolName": "view_image",
+          "totalCalls": 24,
+          "successCount": 24,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "write_stdin",
+          "totalCalls": 2,
+          "successCount": 1,
+          "failureCount": 1,
+          "successRate": 50
+        }
+      ],
+      "tokens": {
+        "input": 531906,
+        "output": 242931,
+        "cacheRead": 99526996,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 100301833
+      },
+      "costUSD": 23.398521199999998,
+      "cacheReadCostUSD": 19.905399199999998,
+      "perModelCost": [
+        {
+          "model": "gpt-6-sol",
+          "tokens": {
+            "input": 531906,
+            "output": 242931,
+            "cacheRead": 99526996,
+            "cacheCreation": 0,
+            "cacheCreation1h": 0,
+            "total": 100301833
+          },
+          "costUSD": 23.398521199999998,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "/Users/liquidnitrogen/.codex/codemie/home/sessions/2026/11/15/rollout-2026-11-15T15-43-40-01a1df73-0a3d-7422-a311-08d345c884a8.jsonl",
+      "costSeries": [
+        {
+          "t": 1794750910544,
+          "cost": 0.021708,
+          "tokens": 9982
+        },
+        {
+          "t": 1794750957932,
+          "cost": 0.10908600000000002,
+          "tokens": 224581
+        },
+        {
+          "t": 1794751681720,
+          "cost": 0.21415220000000001,
+          "tokens": 570699
+        },
+        {
+          "t": 1794752060384,
+          "cost": 0.4721638,
+          "tokens": 1163192
+        },
+        {
+          "t": 1794752216489,
+          "cost": 0.7186136000000001,
+          "tokens": 1826131
+        },
+        {
+          "t": 1794752460225,
+          "cost": 0.9430462000000001,
+          "tokens": 2689957
+        },
+        {
+          "t": 1794752606535,
+          "cost": 1.1412840000000002,
+          "tokens": 3540132
+        },
+        {
+          "t": 1794752844737,
+          "cost": 1.370449,
+          "tokens": 4526756
+        },
+        {
+          "t": 1794753359605,
+          "cost": 1.7075616,
+          "tokens": 5653518
+        },
+        {
+          "t": 1794753603532,
+          "cost": 2.0521124,
+          "tokens": 6820546
+        },
+        {
+          "t": 1794753872244,
+          "cost": 2.4057099999999996,
+          "tokens": 8226206
+        },
+        {
+          "t": 1794754006587,
+          "cost": 2.7211092000000003,
+          "tokens": 9574396
+        },
+        {
+          "t": 1794754568476,
+          "cost": 3.1953866,
+          "tokens": 11210959
+        },
+        {
+          "t": 1794754729185,
+          "cost": 3.5574546000000002,
+          "tokens": 12781722
+        },
+        {
+          "t": 1794755139789,
+          "cost": 4.132773,
+          "tokens": 14694116
+        },
+        {
+          "t": 1794755273861,
+          "cost": 4.5437736000000015,
+          "tokens": 16565850
+        },
+        {
+          "t": 1794755579332,
+          "cost": 5.028971400000002,
+          "tokens": 18706690
+        },
+        {
+          "t": 1794755832265,
+          "cost": 5.531708400000002,
+          "tokens": 20913593
+        },
+        {
+          "t": 1794756028804,
+          "cost": 6.051241600000003,
+          "tokens": 23029305
+        },
+        {
+          "t": 1794756253265,
+          "cost": 6.6243868000000035,
+          "tokens": 25543146
+        },
+        {
+          "t": 1794756483214,
+          "cost": 7.197710200000005,
+          "tokens": 27884045
+        },
+        {
+          "t": 1794756761772,
+          "cost": 7.928812800000005,
+          "tokens": 30668166
+        },
+        {
+          "t": 1794756948656,
+          "cost": 8.537808400000007,
+          "tokens": 33347023
+        },
+        {
+          "t": 1794757200084,
+          "cost": 9.248229200000006,
+          "tokens": 36450026
+        },
+        {
+          "t": 1794757449717,
+          "cost": 9.948486400000007,
+          "tokens": 39644924
+        },
+        {
+          "t": 1794757796757,
+          "cost": 10.688555600000006,
+          "tokens": 42680001
+        },
+        {
+          "t": 1794757955690,
+          "cost": 11.463547800000006,
+          "tokens": 46186739
+        },
+        {
+          "t": 1794758119350,
+          "cost": 12.189107000000007,
+          "tokens": 49455225
+        },
+        {
+          "t": 1794758350246,
+          "cost": 13.019402200000009,
+          "tokens": 53176367
+        },
+        {
+          "t": 1794758549127,
+          "cost": 13.77104300000001,
+          "tokens": 56609972
+        },
+        {
+          "t": 1794758819403,
+          "cost": 14.72626540000001,
+          "tokens": 60618509
+        },
+        {
+          "t": 1794759027718,
+          "cost": 15.531390600000007,
+          "tokens": 64343870
+        },
+        {
+          "t": 1794759350942,
+          "cost": 16.44879420000001,
+          "tokens": 68572548
+        },
+        {
+          "t": 1794759630661,
+          "cost": 17.373104200000007,
+          "tokens": 72881070
+        },
+        {
+          "t": 1794759821367,
+          "cost": 18.235890200000007,
+          "tokens": 76878398
+        },
+        {
+          "t": 1794760049018,
+          "cost": 19.24583580000001,
+          "tokens": 81426404
+        },
+        {
+          "t": 1794760296425,
+          "cost": 20.16672920000001,
+          "tokens": 85647016
+        },
+        {
+          "t": 1794760631231,
+          "cost": 21.21719780000001,
+          "tokens": 90468126
+        },
+        {
+          "t": 1794760823879,
+          "cost": 22.253222000000008,
+          "tokens": 95033898
+        },
+        {
+          "t": 1794761115966,
+          "cost": 23.398521200000005,
+          "tokens": 100301833
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "observedEnd": 1794761220153,
+      "modelTimeline": [
+        {
+          "t": 1794750910544,
+          "model": "gpt-6-sol",
+          "costUSD": 0.021708,
+          "tokens": 9982
+        },
+        {
+          "t": 1794750916265,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0084422,
+          "tokens": 12398
+        },
+        {
+          "t": 1794750920834,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0036276,
+          "tokens": 12255
+        },
+        {
+          "t": 1794750925257,
+          "model": "gpt-6-sol",
+          "costUSD": 0.015473,
+          "tokens": 18433
+        },
+        {
+          "t": 1794750929619,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0056914,
+          "tokens": 18684
+        },
+        {
+          "t": 1794750932253,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0096596,
+          "tokens": 21131
+        },
+        {
+          "t": 1794750935630,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0082058,
+          "tokens": 22862
+        },
+        {
+          "t": 1794750939146,
+          "model": "gpt-6-sol",
+          "costUSD": 0.008471,
+          "tokens": 24593
+        },
+        {
+          "t": 1794750942594,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0090772,
+          "tokens": 26350
+        },
+        {
+          "t": 1794750947156,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0092154,
+          "tokens": 28081
+        },
+        {
+          "t": 1794750957932,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0095148,
+          "tokens": 29812
+        },
+        {
+          "t": 1794750968876,
+          "model": "gpt-6-sol",
+          "costUSD": 0.009881,
+          "tokens": 31545
+        },
+        {
+          "t": 1794750978621,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0102312,
+          "tokens": 33278
+        },
+        {
+          "t": 1794750985370,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0105778,
+          "tokens": 35011
+        },
+        {
+          "t": 1794750996010,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0109244,
+          "tokens": 36744
+        },
+        {
+          "t": 1794751001162,
+          "model": "gpt-6-sol",
+          "costUSD": 0.011241,
+          "tokens": 38474
+        },
+        {
+          "t": 1794751016484,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0115816,
+          "tokens": 40204
+        },
+        {
+          "t": 1794751022268,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0119276,
+          "tokens": 41934
+        },
+        {
+          "t": 1794751030025,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0149176,
+          "tokens": 43610
+        },
+        {
+          "t": 1794751681720,
+          "model": "gpt-6-sol",
+          "costUSD": 0.013784,
+          "tokens": 45318
+        },
+        {
+          "t": 1794751699130,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0404234,
+          "tokens": 52005
+        },
+        {
+          "t": 1794751713387,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0358162,
+          "tokens": 54195
+        },
+        {
+          "t": 1794751732743,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0459206,
+          "tokens": 57365
+        },
+        {
+          "t": 1794751750496,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0344738,
+          "tokens": 59153
+        },
+        {
+          "t": 1794751757150,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0165146,
+          "tokens": 59362
+        },
+        {
+          "t": 1794751832412,
+          "model": "gpt-6-sol",
+          "costUSD": 0.014475,
+          "tokens": 59811
+        },
+        {
+          "t": 1794751847059,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0222816,
+          "tokens": 61526
+        },
+        {
+          "t": 1794751853377,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0149446,
+          "tokens": 61681
+        },
+        {
+          "t": 1794751862007,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0167204,
+          "tokens": 63043
+        },
+        {
+          "t": 1794752060384,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0164414,
+          "tokens": 64352
+        },
+        {
+          "t": 1794752074898,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0374418,
+          "tokens": 69252
+        },
+        {
+          "t": 1794752083470,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0184296,
+          "tokens": 69428
+        },
+        {
+          "t": 1794752107204,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0149114,
+          "tokens": 69544
+        },
+        {
+          "t": 1794752131572,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0434438,
+          "tokens": 72532
+        },
+        {
+          "t": 1794752157532,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0462902,
+          "tokens": 75242
+        },
+        {
+          "t": 1794752166475,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0220766,
+          "tokens": 75513
+        },
+        {
+          "t": 1794752189444,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0171506,
+          "tokens": 75715
+        },
+        {
+          "t": 1794752203146,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0252612,
+          "tokens": 77611
+        },
+        {
+          "t": 1794752216489,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0214446,
+          "tokens": 78102
+        },
+        {
+          "t": 1794752242159,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0176584,
+          "tokens": 78260
+        },
+        {
+          "t": 1794752253023,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0236846,
+          "tokens": 81255
+        },
+        {
+          "t": 1794752259114,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0231006,
+          "tokens": 83839
+        },
+        {
+          "t": 1794752290652,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0256216,
+          "tokens": 85937
+        },
+        {
+          "t": 1794752303869,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0197016,
+          "tokens": 86392
+        },
+        {
+          "t": 1794752325431,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0212904,
+          "tokens": 87790
+        },
+        {
+          "t": 1794752417478,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0189366,
+          "tokens": 87940
+        },
+        {
+          "t": 1794752446031,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0295586,
+          "tokens": 90281
+        },
+        {
+          "t": 1794752452045,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0207022,
+          "tokens": 90547
+        },
+        {
+          "t": 1794752460225,
+          "model": "gpt-6-sol",
+          "costUSD": 0.024178,
+          "tokens": 91585
+        },
+        {
+          "t": 1794752470082,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0211656,
+          "tokens": 91831
+        },
+        {
+          "t": 1794752482679,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0204446,
+          "tokens": 92405
+        },
+        {
+          "t": 1794752506390,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0218956,
+          "tokens": 93391
+        },
+        {
+          "t": 1794752517539,
+          "model": "gpt-6-sol",
+          "costUSD": 0.027351,
+          "tokens": 94358
+        },
+        {
+          "t": 1794752535968,
+          "model": "gpt-6-sol",
+          "costUSD": 0.021802,
+          "tokens": 94544
+        },
+        {
+          "t": 1794752556799,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0206146,
+          "tokens": 94934
+        },
+        {
+          "t": 1794752570166,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0226754,
+          "tokens": 95968
+        },
+        {
+          "t": 1794752589998,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0210944,
+          "tokens": 96163
+        },
+        {
+          "t": 1794752606535,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0211946,
+          "tokens": 96581
+        },
+        {
+          "t": 1794752638453,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0211062,
+          "tokens": 96777
+        },
+        {
+          "t": 1794752646182,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0207408,
+          "tokens": 97136
+        },
+        {
+          "t": 1794752655201,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0221228,
+          "tokens": 97837
+        },
+        {
+          "t": 1794752726631,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0213588,
+          "tokens": 98027
+        },
+        {
+          "t": 1794752745364,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0230724,
+          "tokens": 98450
+        },
+        {
+          "t": 1794752759675,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0217644,
+          "tokens": 98639
+        },
+        {
+          "t": 1794752782776,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0235942,
+          "tokens": 99207
+        },
+        {
+          "t": 1794752793968,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0219132,
+          "tokens": 99395
+        },
+        {
+          "t": 1794752815538,
+          "model": "gpt-6-sol",
+          "costUSD": 0.029798,
+          "tokens": 100464
+        },
+        {
+          "t": 1794752844737,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0236942,
+          "tokens": 100692
+        },
+        {
+          "t": 1794752855336,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0249116,
+          "tokens": 102057
+        },
+        {
+          "t": 1794753187300,
+          "model": "gpt-6-sol",
+          "costUSD": 0.026106,
+          "tokens": 103957
+        },
+        {
+          "t": 1794753209245,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0306692,
+          "tokens": 108432
+        },
+        {
+          "t": 1794753220558,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0256372,
+          "tokens": 110163
+        },
+        {
+          "t": 1794753243035,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0313212,
+          "tokens": 112433
+        },
+        {
+          "t": 1794753260909,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0260254,
+          "tokens": 113367
+        },
+        {
+          "t": 1794753286337,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0361894,
+          "tokens": 115317
+        },
+        {
+          "t": 1794753320305,
+          "model": "gpt-6-sol",
+          "costUSD": 0.066468,
+          "tokens": 119499
+        },
+        {
+          "t": 1794753336400,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0428366,
+          "tokens": 120703
+        },
+        {
+          "t": 1794753359605,
+          "model": "gpt-6-sol",
+          "costUSD": 0.026948,
+          "tokens": 120834
+        },
+        {
+          "t": 1794753409979,
+          "model": "gpt-6-sol",
+          "costUSD": 0.071394,
+          "tokens": 125630
+        },
+        {
+          "t": 1794753426781,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0465374,
+          "tokens": 126964
+        },
+        {
+          "t": 1794753466339,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0295188,
+          "tokens": 127210
+        },
+        {
+          "t": 1794753479340,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0271766,
+          "tokens": 127483
+        },
+        {
+          "t": 1794753514429,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0424178,
+          "tokens": 130065
+        },
+        {
+          "t": 1794753571606,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0311656,
+          "tokens": 130355
+        },
+        {
+          "t": 1794753579795,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0283892,
+          "tokens": 130942
+        },
+        {
+          "t": 1794753593035,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0389124,
+          "tokens": 134107
+        },
+        {
+          "t": 1794753603532,
+          "model": "gpt-6-sol",
+          "costUSD": 0.029039,
+          "tokens": 134272
+        },
+        {
+          "t": 1794753612547,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0315518,
+          "tokens": 135200
+        },
+        {
+          "t": 1794753671607,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0297592,
+          "tokens": 135454
+        },
+        {
+          "t": 1794753678802,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0293004,
+          "tokens": 136085
+        },
+        {
+          "t": 1794753695304,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0457398,
+          "tokens": 140266
+        },
+        {
+          "t": 1794753726137,
+          "model": "gpt-6-sol",
+          "costUSD": 0.032338,
+          "tokens": 140506
+        },
+        {
+          "t": 1794753740971,
+          "model": "gpt-6-sol",
+          "costUSD": 0.04221,
+          "tokens": 142040
+        },
+        {
+          "t": 1794753751968,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0317282,
+          "tokens": 142183
+        },
+        {
+          "t": 1794753765176,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0363644,
+          "tokens": 143738
+        },
+        {
+          "t": 1794753780201,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0413202,
+          "tokens": 144964
+        },
+        {
+          "t": 1794753872244,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0332856,
+          "tokens": 145224
+        },
+        {
+          "t": 1794753882186,
+          "model": "gpt-6-sol",
+          "costUSD": 0.035031,
+          "tokens": 145976
+        },
+        {
+          "t": 1794753896882,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0432784,
+          "tokens": 147327
+        },
+        {
+          "t": 1794753916631,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0338774,
+          "tokens": 147570
+        },
+        {
+          "t": 1794753923617,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0336962,
+          "tokens": 149122
+        },
+        {
+          "t": 1794753936354,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0388478,
+          "tokens": 151074
+        },
+        {
+          "t": 1794753946139,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0322904,
+          "tokens": 151220
+        },
+        {
+          "t": 1794753958990,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0321508,
+          "tokens": 151484
+        },
+        {
+          "t": 1794753987904,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0325416,
+          "tokens": 151854
+        },
+        {
+          "t": 1794754006587,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0336856,
+          "tokens": 152563
+        },
+        {
+          "t": 1794754386733,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0352416,
+          "tokens": 154043
+        },
+        {
+          "t": 1794754397603,
+          "model": "gpt-6-sol",
+          "costUSD": 0.034943,
+          "tokens": 155774
+        },
+        {
+          "t": 1794754427680,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0563434,
+          "tokens": 159634
+        },
+        {
+          "t": 1794754448167,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0528296,
+          "tokens": 161379
+        },
+        {
+          "t": 1794754463618,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0524998,
+          "tokens": 163162
+        },
+        {
+          "t": 1794754500397,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0779654,
+          "tokens": 167438
+        },
+        {
+          "t": 1794754513480,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0451542,
+          "tokens": 167908
+        },
+        {
+          "t": 1794754531313,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0355526,
+          "tokens": 168086
+        },
+        {
+          "t": 1794754552512,
+          "model": "gpt-6-sol",
+          "costUSD": 0.045928,
+          "tokens": 169461
+        },
+        {
+          "t": 1794754568476,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0378198,
+          "tokens": 169678
+        },
+        {
+          "t": 1794754579365,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0369244,
+          "tokens": 170570
+        },
+        {
+          "t": 1794754591288,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0391452,
+          "tokens": 172327
+        },
+        {
+          "t": 1794754605948,
+          "model": "gpt-6-sol",
+          "costUSD": 0.036342,
+          "tokens": 172523
+        },
+        {
+          "t": 1794754621258,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0453084,
+          "tokens": 173705
+        },
+        {
+          "t": 1794754642913,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0385682,
+          "tokens": 173949
+        },
+        {
+          "t": 1794754671358,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0466858,
+          "tokens": 175562
+        },
+        {
+          "t": 1794754706822,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0391756,
+          "tokens": 175818
+        },
+        {
+          "t": 1794754717173,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0399772,
+          "tokens": 177750
+        },
+        {
+          "t": 1794754729185,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0399412,
+          "tokens": 178559
+        },
+        {
+          "t": 1794754949749,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0421672,
+          "tokens": 180743
+        },
+        {
+          "t": 1794754957344,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0403228,
+          "tokens": 182476
+        },
+        {
+          "t": 1794754969023,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0403974,
+          "tokens": 184207
+        },
+        {
+          "t": 1794754983973,
+          "model": "gpt-6-sol",
+          "costUSD": 0.04076,
+          "tokens": 185940
+        },
+        {
+          "t": 1794754998737,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0411102,
+          "tokens": 187673
+        },
+        {
+          "t": 1794755024502,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0619268,
+          "tokens": 191453
+        },
+        {
+          "t": 1794755061517,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0871594,
+          "tokens": 196009
+        },
+        {
+          "t": 1794755077511,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0600036,
+          "tokens": 197339
+        },
+        {
+          "t": 1794755117137,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0882482,
+          "tokens": 202029
+        },
+        {
+          "t": 1794755139789,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0732228,
+          "tokens": 204525
+        },
+        {
+          "t": 1794755155791,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0536738,
+          "tokens": 205401
+        },
+        {
+          "t": 1794755164775,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0437878,
+          "tokens": 205602
+        },
+        {
+          "t": 1794755175404,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0496176,
+          "tokens": 207685
+        },
+        {
+          "t": 1794755197745,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0442828,
+          "tokens": 207933
+        },
+        {
+          "t": 1794755207220,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0444392,
+          "tokens": 208549
+        },
+        {
+          "t": 1794755218015,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0428262,
+          "tokens": 208684
+        },
+        {
+          "t": 1794755227271,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0431986,
+          "tokens": 209035
+        },
+        {
+          "t": 1794755259683,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0430906,
+          "tokens": 209187
+        },
+        {
+          "t": 1794755273861,
+          "model": "gpt-6-sol",
+          "costUSD": 0.046084,
+          "tokens": 209658
+        },
+        {
+          "t": 1794755298681,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0604332,
+          "tokens": 211484
+        },
+        {
+          "t": 1794755313830,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0510646,
+          "tokens": 212078
+        },
+        {
+          "t": 1794755335213,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0452992,
+          "tokens": 212303
+        },
+        {
+          "t": 1794755344833,
+          "model": "gpt-6-sol",
+          "costUSD": 0.045528,
+          "tokens": 213216
+        },
+        {
+          "t": 1794755359469,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0472258,
+          "tokens": 214474
+        },
+        {
+          "t": 1794755378514,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0439898,
+          "tokens": 214622
+        },
+        {
+          "t": 1794755394860,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0441824,
+          "tokens": 214802
+        },
+        {
+          "t": 1794755505105,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0447436,
+          "tokens": 215000
+        },
+        {
+          "t": 1794755520173,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0551494,
+          "tokens": 216301
+        },
+        {
+          "t": 1794755579332,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0475818,
+          "tokens": 216560
+        },
+        {
+          "t": 1794755598850,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0450186,
+          "tokens": 216970
+        },
+        {
+          "t": 1794755615144,
+          "model": "gpt-6-sol",
+          "costUSD": 0.047247,
+          "tokens": 218046
+        },
+        {
+          "t": 1794755642287,
+          "model": "gpt-6-sol",
+          "costUSD": 0.045575,
+          "tokens": 218244
+        },
+        {
+          "t": 1794755667602,
+          "model": "gpt-6-sol",
+          "costUSD": 0.053598,
+          "tokens": 219372
+        },
+        {
+          "t": 1794755677815,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0463404,
+          "tokens": 219508
+        },
+        {
+          "t": 1794755691289,
+          "model": "gpt-6-sol",
+          "costUSD": 0.047544,
+          "tokens": 220136
+        },
+        {
+          "t": 1794755710498,
+          "model": "gpt-6-sol",
+          "costUSD": 0.06121,
+          "tokens": 221838
+        },
+        {
+          "t": 1794755762638,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0494414,
+          "tokens": 222084
+        },
+        {
+          "t": 1794755783372,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0583404,
+          "tokens": 225240
+        },
+        {
+          "t": 1794755832265,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0484222,
+          "tokens": 225465
+        },
+        {
+          "t": 1794755841143,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0471682,
+          "tokens": 226011
+        },
+        {
+          "t": 1794755849865,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0483184,
+          "tokens": 226765
+        },
+        {
+          "t": 1794755918965,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0490562,
+          "tokens": 227675
+        },
+        {
+          "t": 1794755937125,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0660816,
+          "tokens": 234039
+        },
+        {
+          "t": 1794755945009,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0522966,
+          "tokens": 235769
+        },
+        {
+          "t": 1794755958379,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0541906,
+          "tokens": 237814
+        },
+        {
+          "t": 1794755975370,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0604746,
+          "tokens": 240381
+        },
+        {
+          "t": 1794755998701,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0740054,
+          "tokens": 242861
+        },
+        {
+          "t": 1794756028804,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0679416,
+          "tokens": 244397
+        },
+        {
+          "t": 1794756040099,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0532004,
+          "tokens": 244612
+        },
+        {
+          "t": 1794756053099,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0616618,
+          "tokens": 248376
+        },
+        {
+          "t": 1794756075844,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0538232,
+          "tokens": 249336
+        },
+        {
+          "t": 1794756097781,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0702608,
+          "tokens": 251529
+        },
+        {
+          "t": 1794756172694,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0562014,
+          "tokens": 251806
+        },
+        {
+          "t": 1794756188738,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0561018,
+          "tokens": 252592
+        },
+        {
+          "t": 1794756210678,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0524538,
+          "tokens": 252734
+        },
+        {
+          "t": 1794756225110,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0603122,
+          "tokens": 253884
+        },
+        {
+          "t": 1794756238931,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0528742,
+          "tokens": 253983
+        },
+        {
+          "t": 1794756253265,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0562556,
+          "tokens": 254989
+        },
+        {
+          "t": 1794756273568,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0530586,
+          "tokens": 255152
+        },
+        {
+          "t": 1794756284422,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0532776,
+          "tokens": 255648
+        },
+        {
+          "t": 1794756316549,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0666712,
+          "tokens": 257324
+        },
+        {
+          "t": 1794756339120,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0557534,
+          "tokens": 257521
+        },
+        {
+          "t": 1794756350430,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0554996,
+          "tokens": 258361
+        },
+        {
+          "t": 1794756421443,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0546026,
+          "tokens": 259090
+        },
+        {
+          "t": 1794756451414,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0900122,
+          "tokens": 264679
+        },
+        {
+          "t": 1794756462016,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0628216,
+          "tokens": 265150
+        },
+        {
+          "t": 1794756483214,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0816266,
+          "tokens": 267974
+        },
+        {
+          "t": 1794756497002,
+          "model": "gpt-6-sol",
+          "costUSD": 0.064765,
+          "tokens": 268645
+        },
+        {
+          "t": 1794756520797,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0570002,
+          "tokens": 268909
+        },
+        {
+          "t": 1794756543246,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0674898,
+          "tokens": 270734
+        },
+        {
+          "t": 1794756572310,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0577242,
+          "tokens": 270911
+        },
+        {
+          "t": 1794756583467,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0582036,
+          "tokens": 271982
+        },
+        {
+          "t": 1794756619434,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0600208,
+          "tokens": 273343
+        },
+        {
+          "t": 1794756674534,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1405708,
+          "tokens": 288431
+        },
+        {
+          "t": 1794756705943,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0740108,
+          "tokens": 288866
+        },
+        {
+          "t": 1794756734464,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0701846,
+          "tokens": 290079
+        },
+        {
+          "t": 1794756761772,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0811328,
+          "tokens": 292221
+        },
+        {
+          "t": 1794756778606,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0628972,
+          "tokens": 292326
+        },
+        {
+          "t": 1794756800735,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0649388,
+          "tokens": 294435
+        },
+        {
+          "t": 1794756821180,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0687408,
+          "tokens": 296634
+        },
+        {
+          "t": 1794756853326,
+          "model": "gpt-6-sol",
+          "costUSD": 0.066474,
+          "tokens": 297274
+        },
+        {
+          "t": 1794756863362,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0631616,
+          "tokens": 297575
+        },
+        {
+          "t": 1794756879201,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0711616,
+          "tokens": 298731
+        },
+        {
+          "t": 1794756903563,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0640418,
+          "tokens": 299030
+        },
+        {
+          "t": 1794756928188,
+          "model": "gpt-6-sol",
+          "costUSD": 0.081397,
+          "tokens": 301300
+        },
+        {
+          "t": 1794756948656,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0661828,
+          "tokens": 301552
+        },
+        {
+          "t": 1794756966013,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0682202,
+          "tokens": 302529
+        },
+        {
+          "t": 1794756982207,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0798478,
+          "tokens": 307350
+        },
+        {
+          "t": 1794757011260,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0720984,
+          "tokens": 308268
+        },
+        {
+          "t": 1794757046113,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0668388,
+          "tokens": 308675
+        },
+        {
+          "t": 1794757060474,
+          "model": "gpt-6-sol",
+          "costUSD": 0.06545,
+          "tokens": 309561
+        },
+        {
+          "t": 1794757075978,
+          "model": "gpt-6-sol",
+          "costUSD": 0.069727,
+          "tokens": 311691
+        },
+        {
+          "t": 1794757087228,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0656182,
+          "tokens": 312262
+        },
+        {
+          "t": 1794757143492,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0644068,
+          "tokens": 312463
+        },
+        {
+          "t": 1794757185376,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0834492,
+          "tokens": 314676
+        },
+        {
+          "t": 1794757200084,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0747644,
+          "tokens": 315528
+        },
+        {
+          "t": 1794757221610,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0670694,
+          "tokens": 315824
+        },
+        {
+          "t": 1794757243142,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0767604,
+          "tokens": 317720
+        },
+        {
+          "t": 1794757299979,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0678032,
+          "tokens": 317969
+        },
+        {
+          "t": 1794757318198,
+          "model": "gpt-6-sol",
+          "costUSD": 0.070792,
+          "tokens": 318760
+        },
+        {
+          "t": 1794757347443,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0654644,
+          "tokens": 318872
+        },
+        {
+          "t": 1794757363691,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0672722,
+          "tokens": 319828
+        },
+        {
+          "t": 1794757379223,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0661392,
+          "tokens": 320046
+        },
+        {
+          "t": 1794757404219,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0663458,
+          "tokens": 320283
+        },
+        {
+          "t": 1794757425921,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0673414,
+          "tokens": 321117
+        },
+        {
+          "t": 1794757449717,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0852692,
+          "tokens": 324479
+        },
+        {
+          "t": 1794757476259,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0704724,
+          "tokens": 324758
+        },
+        {
+          "t": 1794757493341,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0713366,
+          "tokens": 325939
+        },
+        {
+          "t": 1794757657135,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0702112,
+          "tokens": 327087
+        },
+        {
+          "t": 1794757703213,
+          "model": "gpt-6-sol",
+          "costUSD": 0.142469,
+          "tokens": 341079
+        },
+        {
+          "t": 1794757720160,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0829534,
+          "tokens": 341506
+        },
+        {
+          "t": 1794757751360,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0772092,
+          "tokens": 342371
+        },
+        {
+          "t": 1794757764323,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0709008,
+          "tokens": 342513
+        },
+        {
+          "t": 1794757785972,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0825932,
+          "tokens": 344848
+        },
+        {
+          "t": 1794757796757,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0719234,
+          "tokens": 344976
+        },
+        {
+          "t": 1794757811884,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0788034,
+          "tokens": 345981
+        },
+        {
+          "t": 1794757828285,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0728602,
+          "tokens": 346213
+        },
+        {
+          "t": 1794757838687,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0703352,
+          "tokens": 346327
+        },
+        {
+          "t": 1794757854997,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0861016,
+          "tokens": 348035
+        },
+        {
+          "t": 1794757869787,
+          "model": "gpt-6-sol",
+          "costUSD": 0.080296,
+          "tokens": 348841
+        },
+        {
+          "t": 1794757896231,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0725956,
+          "tokens": 349036
+        },
+        {
+          "t": 1794757909214,
+          "model": "gpt-6-sol",
+          "costUSD": 0.07836,
+          "tokens": 352554
+        },
+        {
+          "t": 1794757924267,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0765904,
+          "tokens": 355124
+        },
+        {
+          "t": 1794757938895,
+          "model": "gpt-6-sol",
+          "costUSD": 0.082752,
+          "tokens": 357136
+        },
+        {
+          "t": 1794757955690,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0762978,
+          "tokens": 357491
+        },
+        {
+          "t": 1794757970534,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0814722,
+          "tokens": 358471
+        },
+        {
+          "t": 1794758003201,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0982212,
+          "tokens": 360993
+        },
+        {
+          "t": 1794758025317,
+          "model": "gpt-6-sol",
+          "costUSD": 0.087993,
+          "tokens": 362164
+        },
+        {
+          "t": 1794758044841,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0758154,
+          "tokens": 362337
+        },
+        {
+          "t": 1794758062291,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0797656,
+          "tokens": 364002
+        },
+        {
+          "t": 1794758083716,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0770104,
+          "tokens": 364376
+        },
+        {
+          "t": 1794758096302,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0752912,
+          "tokens": 364815
+        },
+        {
+          "t": 1794758106348,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0756908,
+          "tokens": 365590
+        },
+        {
+          "t": 1794758119350,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0742994,
+          "tokens": 365738
+        },
+        {
+          "t": 1794758134058,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0772464,
+          "tokens": 366870
+        },
+        {
+          "t": 1794758163085,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0755014,
+          "tokens": 367082
+        },
+        {
+          "t": 1794758189699,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1000288,
+          "tokens": 369789
+        },
+        {
+          "t": 1794758208441,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0803008,
+          "tokens": 369999
+        },
+        {
+          "t": 1794758229857,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0756568,
+          "tokens": 370172
+        },
+        {
+          "t": 1794758251986,
+          "model": "gpt-6-sol",
+          "costUSD": 0.076682,
+          "tokens": 370901
+        },
+        {
+          "t": 1794758280724,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0976338,
+          "tokens": 375458
+        },
+        {
+          "t": 1794758295871,
+          "model": "gpt-6-sol",
+          "costUSD": 0.086016,
+          "tokens": 376293
+        },
+        {
+          "t": 1794758323990,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0812902,
+          "tokens": 376795
+        },
+        {
+          "t": 1794758350246,
+          "model": "gpt-6-sol",
+          "costUSD": 0.079939,
+          "tokens": 377783
+        },
+        {
+          "t": 1794758368882,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0786076,
+          "tokens": 378610
+        },
+        {
+          "t": 1794758391942,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0775646,
+          "tokens": 378809
+        },
+        {
+          "t": 1794758411478,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0825148,
+          "tokens": 379618
+        },
+        {
+          "t": 1794758437483,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0847496,
+          "tokens": 380426
+        },
+        {
+          "t": 1794758458868,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0796338,
+          "tokens": 380678
+        },
+        {
+          "t": 1794758479466,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0908994,
+          "tokens": 382646
+        },
+        {
+          "t": 1794758496409,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0807854,
+          "tokens": 382872
+        },
+        {
+          "t": 1794758518900,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0946276,
+          "tokens": 384845
+        },
+        {
+          "t": 1794758549127,
+          "model": "gpt-6-sol",
+          "costUSD": 0.082258,
+          "tokens": 385101
+        },
+        {
+          "t": 1794758564610,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0834298,
+          "tokens": 386311
+        },
+        {
+          "t": 1794758593806,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0811654,
+          "tokens": 387234
+        },
+        {
+          "t": 1794758647345,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1437492,
+          "tokens": 400147
+        },
+        {
+          "t": 1794758673289,
+          "model": "gpt-6-sol",
+          "costUSD": 0.093248,
+          "tokens": 400608
+        },
+        {
+          "t": 1794758696451,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0968998,
+          "tokens": 402253
+        },
+        {
+          "t": 1794758718403,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0846592,
+          "tokens": 402420
+        },
+        {
+          "t": 1794758733666,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0823204,
+          "tokens": 402767
+        },
+        {
+          "t": 1794758758729,
+          "model": "gpt-6-sol",
+          "costUSD": 0.099876,
+          "tokens": 407727
+        },
+        {
+          "t": 1794758795978,
+          "model": "gpt-6-sol",
+          "costUSD": 0.096607,
+          "tokens": 409061
+        },
+        {
+          "t": 1794758819403,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0932676,
+          "tokens": 410009
+        },
+        {
+          "t": 1794758843120,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0903444,
+          "tokens": 410736
+        },
+        {
+          "t": 1794758874347,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0944992,
+          "tokens": 411946
+        },
+        {
+          "t": 1794758891080,
+          "model": "gpt-6-sol",
+          "costUSD": 0.091656,
+          "tokens": 412709
+        },
+        {
+          "t": 1794758910669,
+          "model": "gpt-6-sol",
+          "costUSD": 0.084689,
+          "tokens": 412835
+        },
+        {
+          "t": 1794758934458,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0852276,
+          "tokens": 413720
+        },
+        {
+          "t": 1794758951004,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0862686,
+          "tokens": 414347
+        },
+        {
+          "t": 1794758975772,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0858704,
+          "tokens": 414633
+        },
+        {
+          "t": 1794759003858,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0880492,
+          "tokens": 415520
+        },
+        {
+          "t": 1794759027718,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0985208,
+          "tokens": 418915
+        },
+        {
+          "t": 1794759042735,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0892192,
+          "tokens": 419314
+        },
+        {
+          "t": 1794759079344,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0864012,
+          "tokens": 419537
+        },
+        {
+          "t": 1794759101548,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0968726,
+          "tokens": 420946
+        },
+        {
+          "t": 1794759121111,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0881572,
+          "tokens": 421155
+        },
+        {
+          "t": 1794759144929,
+          "model": "gpt-6-sol",
+          "costUSD": 0.087323,
+          "tokens": 421600
+        },
+        {
+          "t": 1794759223748,
+          "model": "gpt-6-sol",
+          "costUSD": 0.090468,
+          "tokens": 422790
+        },
+        {
+          "t": 1794759257713,
+          "model": "gpt-6-sol",
+          "costUSD": 0.098828,
+          "tokens": 424539
+        },
+        {
+          "t": 1794759288022,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0998808,
+          "tokens": 425848
+        },
+        {
+          "t": 1794759302558,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0919766,
+          "tokens": 426341
+        },
+        {
+          "t": 1794759350942,
+          "model": "gpt-6-sol",
+          "costUSD": 0.088277,
+          "tokens": 426608
+        },
+        {
+          "t": 1794759386770,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0901212,
+          "tokens": 427453
+        },
+        {
+          "t": 1794759403086,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0871958,
+          "tokens": 427596
+        },
+        {
+          "t": 1794759439352,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0874906,
+          "tokens": 427809
+        },
+        {
+          "t": 1794759454544,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0882332,
+          "tokens": 428353
+        },
+        {
+          "t": 1794759484601,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0876682,
+          "tokens": 428558
+        },
+        {
+          "t": 1794759496505,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0899206,
+          "tokens": 429238
+        },
+        {
+          "t": 1794759543387,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0878932,
+          "tokens": 429403
+        },
+        {
+          "t": 1794759573772,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0937276,
+          "tokens": 430680
+        },
+        {
+          "t": 1794759600321,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1196296,
+          "tokens": 439606
+        },
+        {
+          "t": 1794759630661,
+          "model": "gpt-6-sol",
+          "costUSD": 0.09243,
+          "tokens": 439826
+        },
+        {
+          "t": 1794759647867,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1006886,
+          "tokens": 441603
+        },
+        {
+          "t": 1794759666720,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0939034,
+          "tokens": 442001
+        },
+        {
+          "t": 1794759682130,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0940326,
+          "tokens": 442532
+        },
+        {
+          "t": 1794759699688,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1000812,
+          "tokens": 443645
+        },
+        {
+          "t": 1794759716995,
+          "model": "gpt-6-sol",
+          "costUSD": 0.100007,
+          "tokens": 444618
+        },
+        {
+          "t": 1794759748525,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0940594,
+          "tokens": 445000
+        },
+        {
+          "t": 1794759777737,
+          "model": "gpt-6-sol",
+          "costUSD": 0.09189,
+          "tokens": 445363
+        },
+        {
+          "t": 1794759806082,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0917832,
+          "tokens": 445633
+        },
+        {
+          "t": 1794759821367,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0963406,
+          "tokens": 446933
+        },
+        {
+          "t": 1794759834152,
+          "model": "gpt-6-sol",
+          "costUSD": 0.092891,
+          "tokens": 447806
+        },
+        {
+          "t": 1794759854558,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0975584,
+          "tokens": 448619
+        },
+        {
+          "t": 1794759873567,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1046026,
+          "tokens": 451736
+        },
+        {
+          "t": 1794759894885,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1035554,
+          "tokens": 452926
+        },
+        {
+          "t": 1794759919835,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0949228,
+          "tokens": 453190
+        },
+        {
+          "t": 1794759940907,
+          "model": "gpt-6-sol",
+          "costUSD": 0.096134,
+          "tokens": 454112
+        },
+        {
+          "t": 1794759977139,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0980804,
+          "tokens": 455248
+        },
+        {
+          "t": 1794759988676,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1018808,
+          "tokens": 459975
+        },
+        {
+          "t": 1794760003948,
+          "model": "gpt-6-sol",
+          "costUSD": 0.093182,
+          "tokens": 460179
+        },
+        {
+          "t": 1794760049018,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1271382,
+          "tokens": 464215
+        },
+        {
+          "t": 1794760073150,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1154126,
+          "tokens": 465910
+        },
+        {
+          "t": 1794760089527,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1107332,
+          "tokens": 467406
+        },
+        {
+          "t": 1794760116678,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1038386,
+          "tokens": 468217
+        },
+        {
+          "t": 1794760148875,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0978318,
+          "tokens": 468528
+        },
+        {
+          "t": 1794760160068,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0961724,
+          "tokens": 469209
+        },
+        {
+          "t": 1794760210214,
+          "model": "gpt-6-sol",
+          "costUSD": 0.096128,
+          "tokens": 469457
+        },
+        {
+          "t": 1794760253554,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0948456,
+          "tokens": 469566
+        },
+        {
+          "t": 1794760270484,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0961296,
+          "tokens": 470359
+        },
+        {
+          "t": 1794760296425,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1098016,
+          "tokens": 471960
+        },
+        {
+          "t": 1794760319493,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1165454,
+          "tokens": 474983
+        },
+        {
+          "t": 1794760353689,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1012312,
+          "tokens": 475344
+        },
+        {
+          "t": 1794760369972,
+          "model": "gpt-6-sol",
+          "costUSD": 0.0999734,
+          "tokens": 476151
+        },
+        {
+          "t": 1794760512668,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1024496,
+          "tokens": 477552
+        },
+        {
+          "t": 1794760530128,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1038248,
+          "tokens": 479815
+        },
+        {
+          "t": 1794760553880,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1061152,
+          "tokens": 483859
+        },
+        {
+          "t": 1794760569688,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1025082,
+          "tokens": 486375
+        },
+        {
+          "t": 1794760598692,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1043688,
+          "tokens": 487112
+        },
+        {
+          "t": 1794760613522,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1020876,
+          "tokens": 487488
+        },
+        {
+          "t": 1794760631231,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1113644,
+          "tokens": 492431
+        },
+        {
+          "t": 1794760649799,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1103432,
+          "tokens": 493573
+        },
+        {
+          "t": 1794760678246,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1319778,
+          "tokens": 498931
+        },
+        {
+          "t": 1794760696103,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1078156,
+          "tokens": 499306
+        },
+        {
+          "t": 1794760718811,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1131924,
+          "tokens": 502847
+        },
+        {
+          "t": 1794760733195,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1146936,
+          "tokens": 507211
+        },
+        {
+          "t": 1794760748435,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1120766,
+          "tokens": 510446
+        },
+        {
+          "t": 1794760772813,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1133478,
+          "tokens": 514777
+        },
+        {
+          "t": 1794760788773,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1118222,
+          "tokens": 518054
+        },
+        {
+          "t": 1794760823879,
+          "model": "gpt-6-sol",
+          "costUSD": 0.120755,
+          "tokens": 520627
+        },
+        {
+          "t": 1794760852528,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1203796,
+          "tokens": 522026
+        },
+        {
+          "t": 1794760873409,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1165594,
+          "tokens": 524140
+        },
+        {
+          "t": 1794760906841,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1100284,
+          "tokens": 524573
+        },
+        {
+          "t": 1794760933166,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1087426,
+          "tokens": 525224
+        },
+        {
+          "t": 1794760953071,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1109086,
+          "tokens": 526276
+        },
+        {
+          "t": 1794760975678,
+          "model": "gpt-6-sol",
+          "costUSD": 0.112329,
+          "tokens": 526942
+        },
+        {
+          "t": 1794760993501,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1155832,
+          "tokens": 527892
+        },
+        {
+          "t": 1794761022322,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1243926,
+          "tokens": 529658
+        },
+        {
+          "t": 1794761097637,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1124454,
+          "tokens": 530039
+        },
+        {
+          "t": 1794761115966,
+          "model": "gpt-6-sol",
+          "costUSD": 0.1139304,
+          "tokens": 531165
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}
