@@ -1,10 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
+import '../../../data/data_failure.dart';
 import '../../../data/load_status.dart';
 import '../../analytics/data/analytics_service.dart';
 import '../../auth/data/auth_failure.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../storage/data/file_picker_service.dart';
+import '../../storage/data/file_storage_repository.dart';
+import '../../storage/domain/picked_file.dart';
+import '../../storage/domain/stored_file.dart';
 import '../data/profile_cache.dart';
+import '../data/user_profile_repository.dart';
 import '../data/user_profile_mapper.dart';
 import '../domain/user_profile.dart';
 
@@ -15,6 +23,9 @@ class ProfileController extends ChangeNotifier {
     this._cache, {
     UserProfile? Function()? currentProfileReader,
     this.analytics,
+    this.profileRepository,
+    this.storage,
+    this.picker,
   }) : _reader =
            currentProfileReader ??
            (() {
@@ -26,6 +37,13 @@ class ProfileController extends ChangeNotifier {
   final ProfileCache _cache;
   final UserProfile? Function() _reader;
   final AnalyticsService? analytics;
+
+  /// ЛР6: документ `users/{uid}` у Firestore.
+  final UserProfileRepository? profileRepository;
+
+  /// ЛР6: Firebase Storage для фото профілю.
+  final FileStorageRepository? storage;
+  final FilePickerService? picker;
   String? _uid;
   int _generation = 0;
   bool _disposed = false;
@@ -36,6 +54,9 @@ class ProfileController extends ChangeNotifier {
   bool isSaving = false;
   String? errorMessage;
   String? successMessage;
+
+  /// Прогрес завантаження фото (0..1) або null, якщо завантаження немає.
+  double? uploadProgress;
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -114,6 +135,7 @@ class ProfileController extends ChangeNotifier {
       status = LoadStatus.ready;
       errorMessage = null;
       _notify();
+      _syncRemote(fresh);
       await _cache.write(fresh);
       if (!_isCurrent(uid, generation)) return;
     } on AuthFailure catch (error) {
@@ -158,6 +180,7 @@ class ProfileController extends ChangeNotifier {
       }
       profile = updated;
       isOffline = false;
+      _syncRemote(updated);
       await _cache.write(updated);
       if (!_isCurrent(uid, generation)) return false;
       final AnalyticsService? analyticsService = analytics;
@@ -183,6 +206,70 @@ class ProfileController extends ChangeNotifier {
     isSaving = false;
     _notify();
     return false;
+  }
+
+  /// ФВ-2: обирає JPG/PNG на пристрої, завантажує у Firebase Storage
+  /// (`users/{uid}/profile/`) і зберігає отримане посилання як фото профілю.
+  Future<bool> uploadPhotoFromDevice() async {
+    final String? uid = _uid;
+    final FileStorageRepository? files = storage;
+    final FilePickerService? filePicker = picker;
+    if (_disposed || uid == null || files == null || filePicker == null) {
+      return false;
+    }
+    final int generation = _generation;
+    errorMessage = null;
+    successMessage = null;
+    final PickedFile? file;
+    try {
+      file = await filePicker.pick(PickKind.image);
+    } on DataFailure catch (error) {
+      errorMessage = error.message;
+      _notify();
+      return false;
+    }
+    if (file == null || !_isCurrent(uid, generation)) return false;
+    final String? previousUrl = profile?.photoUrl;
+    isSaving = true;
+    uploadProgress = 0;
+    _notify();
+    final StoredFile stored;
+    try {
+      stored = await files.upload(
+        userId: uid,
+        folder: 'profile',
+        file: file,
+        onProgress: (value) {
+          if (!_isCurrent(uid, generation)) return;
+          uploadProgress = value;
+          _notify();
+        },
+      );
+    } on DataFailure catch (error) {
+      if (!_isCurrent(uid, generation)) return false;
+      isSaving = false;
+      uploadProgress = null;
+      errorMessage = error.message;
+      _notify();
+      return false;
+    }
+    if (!_isCurrent(uid, generation)) return false;
+    uploadProgress = null;
+    final bool saved = await updatePhoto(stored.url);
+    if (saved && previousUrl != null && previousUrl != stored.url) {
+      // Старий аватар зі Storage більше не потрібен; сторонні URL ігноруються.
+      unawaited(files.deleteByUrl(previousUrl).catchError((Object _) {}));
+    } else if (!saved) {
+      unawaited(files.deleteByUrl(stored.url).catchError((Object _) {}));
+    }
+    return saved;
+  }
+
+  /// Дублює профіль у Firestore; збій мережі не впливає на UI.
+  void _syncRemote(UserProfile value) {
+    final UserProfileRepository? repository = profileRepository;
+    if (repository == null) return;
+    unawaited(repository.upsert(value).catchError((Object _) {}));
   }
 
   void clearFeedback() {

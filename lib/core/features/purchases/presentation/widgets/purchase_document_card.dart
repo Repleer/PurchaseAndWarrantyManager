@@ -8,11 +8,19 @@ class PurchaseDocumentCard extends StatelessWidget {
     required this.title,
     required this.fileName,
     this.assetPath,
+    this.url,
   });
 
   final String title;
   final String? fileName;
   final String? assetPath;
+
+  /// Посилання на файл у Firebase Storage (ЛР6).
+  final String? url;
+
+  bool get _isPdf =>
+      (fileName ?? '').toLowerCase().endsWith('.pdf') ||
+      (url ?? '').toLowerCase().contains('.pdf');
 
   void _openPreview(BuildContext context, {required bool zoom}) {
     showDialog<void>(
@@ -82,6 +90,51 @@ class PurchaseDocumentCard extends StatelessWidget {
         ],
       ),
     );
+    final String? remote = url;
+    if (remote != null) {
+      if (_isPdf) {
+        return Container(
+          color: AppColors.background,
+          alignment: Alignment.center,
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.picture_as_pdf_outlined,
+                size: 48,
+                color: AppColors.primary,
+              ),
+              const SizedBox(height: 12),
+              Text(fileName ?? 'PDF', textAlign: TextAlign.center),
+              const SizedBox(height: 8),
+              const Text(
+                'PDF збережено у хмарному сховищі',
+                style: AppTextStyles.small,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              SelectableText(
+                remote,
+                maxLines: 2,
+                style: AppTextStyles.caption,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        );
+      }
+      return Image.network(
+        remote,
+        fit: BoxFit.contain,
+        width: double.infinity,
+        height: double.infinity,
+        loadingBuilder: (context, child, progress) => progress == null
+            ? child
+            : const Center(child: CircularProgressIndicator()),
+        errorBuilder: (context, error, stackTrace) => fallback,
+      );
+    }
     if (assetPath == null) return fallback;
     return Image.asset(
       assetPath!,

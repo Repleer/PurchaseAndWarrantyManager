@@ -12,6 +12,8 @@ import 'package:warranty_and_purchase_manager/core/features/profile/application/
 import 'package:warranty_and_purchase_manager/core/features/profile/data/profile_cache.dart';
 import 'package:warranty_and_purchase_manager/core/features/profile/domain/user_profile.dart';
 
+import '../../helpers/fake_storage.dart';
+
 class _StubRepository extends Fake implements AuthRepository {
   @override
   User? get currentUser => null;
@@ -60,6 +62,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(),
           ChangeNotifierProvider<AuthController>.value(value: controller),
           ChangeNotifierProvider<ProfileController>.value(value: profile),
         ],
@@ -100,6 +103,7 @@ void main() {
       await tester.pumpWidget(
         MultiProvider(
           providers: [
+            ...fakeStorageProviders(),
             ChangeNotifierProvider<AuthController>.value(value: auth),
             ChangeNotifierProvider<ProfileController>.value(value: profile),
           ],
@@ -145,6 +149,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(),
           ChangeNotifierProvider<AuthController>.value(value: auth),
           ChangeNotifierProvider<ProfileController>.value(value: profile),
         ],
@@ -177,6 +182,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(),
           ChangeNotifierProvider<AuthController>.value(value: auth),
           ChangeNotifierProvider<ProfileController>.value(value: profile),
         ],

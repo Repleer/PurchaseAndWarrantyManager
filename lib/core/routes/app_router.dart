@@ -62,6 +62,13 @@ abstract final class AppRouter {
       AppRoutes.purchaseDetails =>
         (_) => settings.arguments is String
             ? PurchaseDetailsScreen(purchaseId: settings.arguments as String)
+            : settings.arguments is Map &&
+                  (settings.arguments as Map)['purchaseId'] is String
+            ? PurchaseDetailsScreen(
+                purchaseId:
+                    (settings.arguments as Map)['purchaseId'] as String,
+                openedFromNotification: true,
+              )
             : const PurchasesScreen(),
       AppRoutes.claims => (_) => const ClaimsScreen(),
       AppRoutes.claimPickPurchase => (_) => const ClaimPurchasePickerScreen(),

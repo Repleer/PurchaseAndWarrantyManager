@@ -6,6 +6,7 @@ import 'package:warranty_and_purchase_manager/core/features/crashlytics/data/cra
 import 'package:warranty_and_purchase_manager/core/features/profile/application/profile_controller.dart';
 import 'package:warranty_and_purchase_manager/core/features/profile/data/profile_photo_options.dart';
 import 'package:warranty_and_purchase_manager/core/features/profile/domain/user_profile.dart';
+import 'package:warranty_and_purchase_manager/core/theme/theme_controller.dart';
 
 /// Екран керування профілем (ФВ-2): дані Firebase Auth, фото та зміна пароля.
 class ProfileScreen extends StatefulWidget {
@@ -260,6 +261,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Consumer<ThemeController>(
+                  builder: (context, theme, _) => Row(
+                    children: [
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Темна тема', style: AppTextStyles.body),
+                            Text(
+                              'Перемикає оформлення застосунку',
+                              style: AppTextStyles.caption,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Switch(
+                        value: theme.isDark,
+                        onChanged: (value) => theme.setDark(value),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
                 AppButton(
                   label: 'Підключити Google',
                   icon: Icons.link,
@@ -446,6 +470,18 @@ class _PhotoUrlDialogState extends State<_PhotoUrlDialog> {
     super.dispose();
   }
 
+  Future<void> _uploadFromDevice() async {
+    final ProfileController controller = context.read<ProfileController>();
+    setState(() => _errorMessage = null);
+    final bool saved = await controller.uploadPhotoFromDevice();
+    if (!mounted) return;
+    if (saved) {
+      Navigator.of(context).pop();
+    } else if (controller.errorMessage != null) {
+      setState(() => _errorMessage = controller.errorMessage);
+    }
+  }
+
   Future<void> _savePhoto() async {
     if (!_formKey.currentState!.validate()) return;
     final ProfileController controller = context.read<ProfileController>();
@@ -473,6 +509,39 @@ class _PhotoUrlDialogState extends State<_PhotoUrlDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Builder(
+                builder: (context) {
+                  final double? progress = context
+                      .select<ProfileController, double?>(
+                        (controller) => controller.uploadProgress,
+                      );
+                  final bool isSaving = context.select<ProfileController, bool>(
+                    (controller) => controller.isSaving,
+                  );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: isSaving ? null : _uploadFromDevice,
+                        icon: const Icon(Icons.upload_file_outlined),
+                        label: const Text('Завантажити з пристрою (JPG, PNG)'),
+                      ),
+                      if (progress != null) ...[
+                        const SizedBox(height: 8),
+                        LinearProgressIndicator(value: progress),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Завантаження у хмару: ${(progress * 100).round()}%',
+                          style: AppTextStyles.small,
+                        ),
+                      ],
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 16),
+              const Text('Або вкажіть посилання:'),
+              const SizedBox(height: 6),
               TextFormField(
                 controller: _urlController,
                 decoration: const InputDecoration(

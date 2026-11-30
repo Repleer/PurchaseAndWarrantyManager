@@ -14,6 +14,8 @@ import 'package:warranty_and_purchase_manager/core/features/purchases/presentati
 import 'package:warranty_and_purchase_manager/core/routes/app_router.dart';
 import 'package:warranty_and_purchase_manager/core/routes/app_routes.dart';
 
+import '../../helpers/fake_storage.dart';
+
 void main() {
   Future<void> start(WidgetTester tester) async {
     await tester.binding.setSurfaceSize(const Size(1440, 988));
@@ -30,6 +32,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(),
           ChangeNotifierProvider<PurchasesController>.value(value: purchases),
           ChangeNotifierProvider<ClaimsController>.value(value: claims),
         ],
@@ -122,6 +125,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(),
           ChangeNotifierProvider<PurchasesController>.value(value: purchases),
           ChangeNotifierProvider<ClaimsController>.value(value: claims),
         ],

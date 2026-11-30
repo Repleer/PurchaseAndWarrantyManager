@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../../../data/app_preferences.dart';
 import '../../../data/data_failure.dart';
 import '../../../data/load_status.dart';
+import '../../storage/data/file_storage_repository.dart';
 import '../../purchases/domain/purchase.dart';
 import '../data/claim_repository.dart';
 import '../data/warranty_verification_service.dart';
@@ -19,7 +20,11 @@ class ClaimsController extends ChangeNotifier {
     this.verificationService, {
     DateTime Function()? clock,
     this.preferences,
+    this.storage,
   }) : _clock = clock ?? DateTime.now;
+
+  /// Хмарне сховище для прибирання вкладень відкликаного звернення (ЛР6).
+  final FileStorageRepository? storage;
 
   final ClaimRepository _repository;
   final WarrantyVerificationService verificationService;
@@ -318,6 +323,15 @@ class ClaimsController extends ChangeNotifier {
     _notify();
     try {
       await _repository.delete(userId: uid, claimId: id);
+      final FileStorageRepository? files = storage;
+      if (removed != null && files != null) {
+        for (final ClaimAttachment item in removed.attachments) {
+          final String? url = item.url;
+          if (url != null) {
+            unawaited(files.deleteByUrl(url).catchError((Object _) {}));
+          }
+        }
+      }
       if (!_isCurrent(uid, session)) return false;
       return true;
     } on DataFailure catch (error) {

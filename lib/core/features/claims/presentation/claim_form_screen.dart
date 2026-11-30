@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -5,6 +7,9 @@ import 'package:warranty_and_purchase_manager/core/core.dart';
 
 import '../../purchases/application/purchases_controller.dart';
 import '../../purchases/domain/purchase.dart';
+import '../../storage/application/file_upload_controller.dart';
+import '../../storage/domain/picked_file.dart';
+import '../../storage/domain/stored_file.dart';
 import '../application/claims_controller.dart';
 import '../application/warranty_check_controller.dart';
 import '../data/warranty_verification_service.dart';
@@ -21,13 +26,21 @@ class ClaimFormScreen extends StatelessWidget {
   final Claim? initial;
 
   @override
-  Widget build(BuildContext context) =>
+  Widget build(BuildContext context) => MultiProvider(
+    providers: [
       ChangeNotifierProvider<WarrantyCheckController>(
         create: (context) => WarrantyCheckController(
           context.read<WarrantyVerificationService>(),
         ),
-        child: _ClaimFormBody(purchaseId: purchaseId, initial: initial),
-      );
+      ),
+      // ЛР6: локальний менеджер стану завантаження медіа дефекту.
+      ChangeNotifierProvider<FileUploadController>(
+        create: (context) =>
+            FileUploadController(context.read(), context.read()),
+      ),
+    ],
+    child: _ClaimFormBody(purchaseId: purchaseId, initial: initial),
+  );
 }
 
 /// Локальні поля й вкладення форми.
@@ -51,6 +64,16 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
   String? _verifiedSerial;
   String? _failureMessage;
 
+  /// Відомий наперед id: медіа кладуться в `users/{uid}/claims/{id}/`.
+  late final String _claimId;
+
+  /// Посилання, завантажені в цій формі, — прибираються, якщо не збережено.
+  final Set<String> _newUploads = {};
+  bool _saved = false;
+  late final FileUploadController _uploads;
+
+  static const String _mediaSlot = 'media';
+
   Purchase? get _purchase => _purchaseId == null
       ? null
       : context.read<PurchasesController>().byId(_purchaseId!);
@@ -66,6 +89,8 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
     _description = TextEditingController(text: initial?.description ?? '');
     _defectDate = initial?.defectDate ?? DateTime.now();
     _attachments = List.of(initial?.attachments ?? []);
+    _claimId = initial?.id ?? 'c${DateTime.now().microsecondsSinceEpoch}';
+    _uploads = context.read<FileUploadController>();
     if (initial?.warrantyVerified == true) {
       _verifiedSerial = _normalized(initial!.serialNumber);
     }
@@ -73,6 +98,11 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
 
   @override
   void dispose() {
+    if (!_saved) {
+      for (final String url in _newUploads) {
+        unawaited(_uploads.discard(url));
+      }
+    }
     _serial.dispose();
     _description.dispose();
     super.dispose();
@@ -132,31 +162,63 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
     );
   }
 
-  void _addAttachment() {
-    final bool isImage = _attachments.length.isEven;
-    final AttachmentKind kind = isImage
-        ? AttachmentKind.image
-        : AttachmentKind.video;
-    final int index =
-        _attachments.where((item) => item.kind == kind).length + 1;
+  /// ФВ-6: вибір фото / відео дефекту і завантаження у Firebase Storage.
+  Future<void> _addAttachment() async {
+    final String? uid = context.read<ClaimsController>().userId;
+    if (uid == null) return;
+    final StoredFile? stored = await _uploads.pickAndUpload(
+      slot: _mediaSlot,
+      userId: uid,
+      folder: 'claims/$_claimId',
+      kind: PickKind.media,
+    );
+    if (stored == null || !mounted) return;
+    _newUploads.add(stored.url);
     setState(
       () => _attachments.add(
         ClaimAttachment(
-          fileName: isImage
-              ? 'Фото дефекту $index.jpg'
-              : 'Відео дефекту $index.mp4',
-          kind: kind,
-          sizeBytes: isImage ? 2516582 : 13421773,
+          fileName: stored.fileName,
+          kind: stored.isVideo ? AttachmentKind.video : AttachmentKind.image,
+          sizeBytes: stored.sizeBytes,
+          url: stored.url,
         ),
       ),
     );
   }
 
-  void _camera() => ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
-      content: Text('Камера доступна лише на мобільних пристроях'),
-    ),
-  );
+  void _removeAttachment(int index) {
+    final ClaimAttachment removed = _attachments[index];
+    setState(() => _attachments.removeAt(index));
+    final String? url = removed.url;
+    // Файл, доданий у цій сесії форми, видаляємо одразу; збережені раніше —
+    // лише після успішного збереження звернення.
+    if (url != null && _newUploads.remove(url)) {
+      unawaited(_uploads.discard(url));
+    }
+  }
+
+  Future<void> _camera() async {
+    final String? uid = context.read<ClaimsController>().userId;
+    if (uid == null) return;
+    final StoredFile? stored = await _uploads.cameraAndUpload(
+      slot: _mediaSlot,
+      userId: uid,
+      folder: 'claims/$_claimId',
+      kind: PickKind.media,
+    );
+    if (stored == null || !mounted) return;
+    _newUploads.add(stored.url);
+    setState(
+      () => _attachments.add(
+        ClaimAttachment(
+          fileName: stored.fileName,
+          kind: stored.isVideo ? AttachmentKind.video : AttachmentKind.image,
+          sizeBytes: stored.sizeBytes,
+          url: stored.url,
+        ),
+      ),
+    );
+  }
 
   String get _attachmentCountLabel {
     final int count = _attachments.length;
@@ -202,7 +264,7 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
       );
     } else {
       draft = Claim(
-        id: 'c${now.microsecondsSinceEpoch}',
+        id: _claimId,
         number: '',
         purchaseId: purchase.id,
         defectDate: _defectDate,
@@ -238,6 +300,7 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
     final ClaimsController claims = context.read<ClaimsController>();
     if (initial == null) {
       final Claim? saved = await claims.submit(draft);
+      if (saved != null) _saved = true;
       if (!mounted) return;
       if (saved == null) {
         setState(
@@ -253,6 +316,15 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
       );
     } else {
       final bool saved = await claims.update(draft);
+      if (saved) {
+        _saved = true;
+        final Set<String?> kept = {for (final a in _attachments) a.url};
+        for (final ClaimAttachment old in initial.attachments) {
+          if (old.url != null && !kept.contains(old.url)) {
+            unawaited(_uploads.discard(old.url!));
+          }
+        }
+      }
       if (!mounted) return;
       if (!saved) {
         setState(
@@ -509,6 +581,10 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
                 final bool isSaving = context.select<ClaimsController, bool>(
                   (controller) => controller.isSaving,
                 );
+                final bool isUploading = context
+                    .select<FileUploadController, bool>(
+                      (uploads) => uploads.isBusy,
+                    );
                 return AppButton(
                   label: widget.initial == null
                       ? 'Надіслати звернення'
@@ -524,7 +600,7 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
                           ),
                         )
                       : null,
-                  onPressed: isSaving ? null : _submit,
+                  onPressed: isSaving || isUploading ? null : _submit,
                 );
               },
             ),
@@ -567,7 +643,10 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
                           'Додайте фото або відео',
                           style: AppTextStyles.bodyStrong,
                         ),
-                        Text('JPG, PNG, MP4', style: AppTextStyles.caption),
+                        Text(
+                          'JPG, PNG, MP4, MOV · до 50 МБ',
+                          style: AppTextStyles.caption,
+                        ),
                       ],
                     ),
                   ),
@@ -601,6 +680,31 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
             ],
           ),
         ),
+        Consumer<FileUploadController>(
+          builder: (context, uploads, _) =>
+              switch (uploads.stateOf(_mediaSlot)) {
+                UploadInProgress(:final fileName, :final progress) => Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        'Завантаження $fileName… ${(progress * 100).round()}%',
+                        style: AppTextStyles.small,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 4),
+                      LinearProgressIndicator(value: progress),
+                    ],
+                  ),
+                ),
+                UploadFailure(:final message) => Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: FeedbackBanner(message: message, isError: true),
+                ),
+                _ => const SizedBox.shrink(),
+              },
+        ),
         const SizedBox(height: 14),
         Text(_attachmentCountLabel, style: AppTextStyles.label),
         const SizedBox(height: 10),
@@ -625,8 +729,7 @@ class _ClaimFormBodyState extends State<_ClaimFormBody> {
                           right: 2,
                           child: IconButton(
                             tooltip: 'Видалити файл',
-                            onPressed: () =>
-                                setState(() => _attachments.removeAt(i)),
+                            onPressed: () => _removeAttachment(i),
                             icon: const Icon(Icons.close, size: 16),
                             color: AppColors.error,
                             style: IconButton.styleFrom(

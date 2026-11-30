@@ -20,11 +20,15 @@ class ClaimAttachment {
     required this.fileName,
     required this.kind,
     required this.sizeBytes,
+    this.url,
   });
 
   final String fileName;
   final AttachmentKind kind;
   final int sizeBytes;
+
+  /// Посилання на файл у Firebase Storage; null для демо-даних ЛР5.
+  final String? url;
 
   /// Тип та розмір вкладення для підпису в інтерфейсі.
   String get subtitle {
@@ -37,6 +41,7 @@ class ClaimAttachment {
     'fileName': fileName,
     'kind': kind.name,
     'sizeBytes': sizeBytes,
+    'url': url,
   };
 
   /// Відновлює вкладення з JSON-сумісної мапи.
@@ -44,7 +49,8 @@ class ClaimAttachment {
       ClaimAttachment(
         fileName: json['fileName'] as String,
         kind: AttachmentKind.values.byName(json['kind'] as String),
-        sizeBytes: json['sizeBytes'] as int,
+        sizeBytes: (json['sizeBytes'] as num).toInt(),
+        url: json['url'] as String?,
       );
 
   @override
@@ -53,10 +59,11 @@ class ClaimAttachment {
       other is ClaimAttachment &&
           fileName == other.fileName &&
           kind == other.kind &&
-          sizeBytes == other.sizeBytes;
+          sizeBytes == other.sizeBytes &&
+          url == other.url;
 
   @override
-  int get hashCode => Object.hash(fileName, kind, sizeBytes);
+  int get hashCode => Object.hash(fileName, kind, sizeBytes, url);
 }
 
 /// Незмінний запис події в історії звернення.

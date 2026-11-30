@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../data/app_preferences.dart';
 import '../../../data/data_failure.dart';
 import '../../../data/load_status.dart';
+import '../../storage/data/file_storage_repository.dart';
 import '../data/purchase_repository.dart';
 import '../domain/purchase.dart';
 import '../domain/purchase_query.dart';
@@ -15,10 +16,14 @@ class PurchasesController extends ChangeNotifier {
     this._repository, {
     DateTime Function()? clock,
     this.preferences,
+    this.storage,
   }) : _clock = clock ?? DateTime.now;
 
   final PurchaseRepository _repository;
   final AppPreferences? preferences;
+
+  /// Хмарне сховище для прибирання файлів видаленої покупки (ЛР6).
+  final FileStorageRepository? storage;
   final DateTime Function() _clock;
   String? _userId;
   List<Purchase> _items = const [];
@@ -33,6 +38,7 @@ class PurchasesController extends ChangeNotifier {
   String? errorMessage;
 
   DateTime get now => _clock();
+  String? get userId => _userId;
   List<Purchase> get items => _items;
   List<Purchase> get visibleItems => List<Purchase>.unmodifiable(
     applyPurchaseQuery(_items, appliedQuery, _clock()),
@@ -300,6 +306,9 @@ class PurchasesController extends ChangeNotifier {
     _notify();
     try {
       await _repository.delete(userId: userId, purchaseId: id);
+      if (removed != null) {
+        _deleteFiles([removed.receiptUrl, removed.warrantyUrl]);
+      }
       if (!_isCurrent(userId, session)) return false;
       return true;
     } on DataFailure catch (error) {
@@ -316,6 +325,16 @@ class PurchasesController extends ChangeNotifier {
     }
     _notify();
     return false;
+  }
+
+  /// Видаляє файли зі Storage у фоні: помилка не скасовує видалення запису.
+  void _deleteFiles(Iterable<String?> urls) {
+    final FileStorageRepository? files = storage;
+    if (files == null) return;
+    for (final String? url in urls) {
+      if (url == null) continue;
+      unawaited(files.deleteByUrl(url).catchError((Object _) {}));
+    }
   }
 
   bool _noSession() {

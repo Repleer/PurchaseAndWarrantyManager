@@ -19,6 +19,8 @@ import 'package:warranty_and_purchase_manager/core/features/profile/data/profile
 import 'package:warranty_and_purchase_manager/core/features/profile/domain/user_profile.dart';
 import 'package:warranty_and_purchase_manager/core/routes/app_routes.dart';
 
+import '../../helpers/fake_storage.dart';
+
 class _SessionUser extends Fake implements User {
   @override
   String get uid => 'u1';
@@ -67,6 +69,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(),
           ChangeNotifierProvider<AuthController>.value(value: auth),
           ChangeNotifierProvider<PurchasesController>.value(value: purchases),
           ChangeNotifierProvider<ClaimsController>.value(value: claims),

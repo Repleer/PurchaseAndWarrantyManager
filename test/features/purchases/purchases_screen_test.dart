@@ -7,6 +7,8 @@ import 'package:warranty_and_purchase_manager/core/features/purchases/presentati
 import 'package:warranty_and_purchase_manager/core/routes/app_router.dart';
 import 'package:warranty_and_purchase_manager/core/features/purchases/presentation/purchases_screen.dart';
 
+import '../../helpers/fake_storage.dart';
+
 void main() {
   testWidgets(
     'чернетка фільтра застосовується кнопкою, а порожній результат скидається',
@@ -104,8 +106,11 @@ void main() {
     )..bindUser('u1');
     addTearDown(controller.dispose);
     await tester.pumpWidget(
-      ChangeNotifierProvider<PurchasesController>.value(
-        value: controller,
+      MultiProvider(
+        providers: [
+          ...fakeStorageProviders(),
+          ChangeNotifierProvider<PurchasesController>.value(value: controller),
+        ],
         child: MaterialApp(
           onGenerateRoute: AppRouter.onGenerateRoute,
           home: const PurchasesScreen(),

@@ -13,6 +13,7 @@ class AppPreferences {
 
   static const String _prefix = 'wpm.';
   static const String _lastEmailKey = '${_prefix}last_email';
+  static const String _themeKey = '${_prefix}theme_mode';
 
   String _userKey(String uid, String suffix) => '$_prefix$uid.$suffix';
 
@@ -32,6 +33,12 @@ class AppPreferences {
     } else {
       await _prefs.setString(_lastEmailKey, value);
     }
+  }
+
+  bool get darkTheme => _prefs.getBool(_themeKey) ?? false;
+
+  Future<void> setDarkTheme(bool value) async {
+    await _prefs.setBool(_themeKey, value);
   }
 
   /// Відновлює категорію, статус і порядок таблиці з JSON-рядка.

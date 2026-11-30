@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-15T10:43:10.796Z",
+    "rangeLabel": "all",
+    "agents": [
+      "codex"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 1823401,
+      "turns": 0,
+      "files": 0,
+      "netLines": 0,
+      "toolCallsTotal": 0,
+      "toolSuccessRate": 0,
+      "totalCostUSD": 0.023298,
+      "cacheReadCostUSD": 0.001732,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "codex",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "oleksandr_butko@epam.com",
+    "periodStart": "2026-11-15T10:12:46.985Z",
+    "periodEnd": "2026-11-15T10:43:10.386Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "474eb651-38fb-430a-bafa-e1fb09920744",
+      "agentName": "codex",
+      "provider": "ai-run-sso",
+      "title": "",
+      "project": "/Users/liquidnitrogen/Desktop/KPP_LAB1/warranty_and_purchase_manager",
+      "branch": "Unknown",
+      "startTime": 1794737566985,
+      "durationMs": 1823401,
+      "turns": 0,
+      "fileOps": 0,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 0,
+      "toolCallsSuccess": 0,
+      "toolCallsFailure": 0,
+      "models": [],
+      "languages": [],
+      "tools": [],
+      "tokens": {
+        "input": 8978,
+        "output": 361,
+        "cacheRead": 8660,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 17999
+      },
+      "costUSD": 0.023298,
+      "cacheReadCostUSD": 0.001732,
+      "perModelCost": [
+        {
+          "model": "gpt-6-sol",
+          "tokens": {
+            "input": 8978,
+            "output": 361,
+            "cacheRead": 8660,
+            "cacheCreation": 0,
+            "cacheCreation1h": 0,
+            "total": 17999
+          },
+          "costUSD": 0.023298,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "/Users/liquidnitrogen/.codex/codemie/home/sessions/2026/11/15/rollout-2026-11-15T12-12-47-01a1deb1-f644-7ec3-9875-8796760d70c9.jsonl",
+      "costSeries": [
+        {
+          "t": 1794737789642,
+          "cost": 0.020066,
+          "tokens": 8937
+        },
+        {
+          "t": 1794737793047,
+          "cost": 0.023298,
+          "tokens": 17999
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "observedEnd": 1794739390386,
+      "modelTimeline": [
+        {
+          "t": 1794737789642,
+          "model": "gpt-6-sol",
+          "costUSD": 0.020066,
+          "tokens": 8937
+        },
+        {
+          "t": 1794737793047,
+          "model": "gpt-6-sol",
+          "costUSD": 0.003232,
+          "tokens": 9062
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

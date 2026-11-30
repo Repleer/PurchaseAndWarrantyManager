@@ -13,9 +13,14 @@ import 'widgets/purchase_document_card.dart';
 
 /// Деталі покупки та гарантійних документів із PurchasesController.
 class PurchaseDetailsScreen extends StatelessWidget {
-  const PurchaseDetailsScreen({super.key, required this.purchaseId});
+  const PurchaseDetailsScreen({
+    super.key,
+    required this.purchaseId,
+    this.openedFromNotification = false,
+  });
 
   final String purchaseId;
+  final bool openedFromNotification;
 
   void _pending(BuildContext context, String message) =>
       ScaffoldMessenger.of(context)
@@ -116,6 +121,14 @@ class PurchaseDetailsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (openedFromNotification) ...[
+              const FeedbackBanner(
+                message: 'Відкрито зі сповіщення про завершення гарантії.',
+                tone: FeedbackTone.warning,
+                icon: Icons.notifications_active_outlined,
+              ),
+              const SizedBox(height: 20),
+            ],
             if (status == WarrantyStatus.expiringSoon) ...[
               FeedbackBanner(
                 message:
@@ -245,6 +258,7 @@ class PurchaseDetailsScreen extends StatelessWidget {
                                 child: PurchaseDocumentCard(
                                   title: 'Чек',
                                   fileName: purchase.receiptFileName,
+                                  url: purchase.receiptUrl,
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -252,6 +266,7 @@ class PurchaseDetailsScreen extends StatelessWidget {
                                 child: PurchaseDocumentCard(
                                   title: 'Гарантія',
                                   fileName: purchase.warrantyFileName,
+                                  url: purchase.warrantyUrl,
                                 ),
                               ),
                             ],

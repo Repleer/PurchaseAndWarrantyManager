@@ -1,0 +1,9 @@
+[
+  {"id": "electronics", "name": "Електроніка", "iconName": "devices"},
+  {"id": "appliances", "name": "Побутова техніка", "iconName": "kitchen"},
+  {"id": "computers", "name": "Комп'ютери", "iconName": "computer"},
+  {"id": "phones", "name": "Телефони", "iconName": "smartphone"},
+  {"id": "furniture", "name": "Меблі", "iconName": "chair"},
+  {"id": "clothing", "name": "Одяг", "iconName": "checkroom"},
+  {"id": "other", "name": "Інше", "iconName": "category"}
+]

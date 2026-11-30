@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -5,6 +6,9 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:warranty_and_purchase_manager/core/core.dart';
 
+import '../../storage/application/file_upload_controller.dart';
+import '../../storage/domain/picked_file.dart';
+import '../../storage/domain/stored_file.dart';
 import '../application/purchases_controller.dart';
 import '../domain/purchase.dart';
 
@@ -29,7 +33,23 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
   late int _months;
   String? _receipt;
   String? _warranty;
+  String? _receiptUrl;
+  String? _warrantyUrl;
   String? _failureMessage;
+
+  /// Ідентифікатор відомий до збереження, щоб файли лягли в
+  /// `users/{uid}/purchases/{id}/` ще під час заповнення форми.
+  late final String _id;
+
+  /// ЛР6: менеджер стану завантаження документів у Firebase Storage.
+  late final FileUploadController _uploads;
+
+  /// Файли, завантажені в цій формі, — видаляються, якщо форму не збережено.
+  final Set<String> _newUploads = {};
+  bool _saved = false;
+
+  static const String _receiptSlot = 'receipt';
+  static const String _warrantySlot = 'warranty';
 
   static const List<int> _terms = [6, 12, 24, 36, 48, 60];
 
@@ -52,10 +72,20 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
     _months = initial?.warrantyMonths ?? 24;
     _receipt = initial?.receiptFileName;
     _warranty = initial?.warrantyFileName;
+    _receiptUrl = initial?.receiptUrl;
+    _warrantyUrl = initial?.warrantyUrl;
+    _id = initial?.id ?? 'p${DateTime.now().microsecondsSinceEpoch}';
+    _uploads = FileUploadController(context.read(), context.read());
   }
 
   @override
   void dispose() {
+    if (!_saved) {
+      for (final String url in _newUploads) {
+        unawaited(_uploads.discard(url));
+      }
+    }
+    _uploads.dispose();
     _product.dispose();
     _store.dispose();
     _price.dispose();
@@ -90,33 +120,58 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
     if (date != null && mounted) setState(() => _purchaseDate = date);
   }
 
-  void _pickDemoFile({required bool receipt}) {
-    final String date =
-        '${_purchaseDate.day.toString().padLeft(2, '0')}'
-        '${_purchaseDate.month.toString().padLeft(2, '0')}'
-        '${(_purchaseDate.year % 100).toString().padLeft(2, '0')}';
-    String slug(String value) => value
-        .trim()
-        .toLowerCase()
-        .replaceAll(RegExp(r'\s+'), '_')
-        .replaceAll(RegExp(r'[^\wа-яіїєґʼ’-]'), '');
+  /// ФВ-4: вибір файлу та завантаження у Firebase Storage.
+  Future<void> _pickFile({required bool receipt}) async {
+    final String? uid = context.read<PurchasesController>().userId;
+    if (uid == null) return;
+    final StoredFile? stored = await _uploads.pickAndUpload(
+      slot: receipt ? _receiptSlot : _warrantySlot,
+      userId: uid,
+      folder: 'purchases/$_id',
+      kind: PickKind.document,
+    );
+    if (stored == null || !mounted) return;
+    final String? replaced = receipt ? _receiptUrl : _warrantyUrl;
+    if (replaced != null && _newUploads.remove(replaced)) {
+      // Попередній файл з цієї ж сесії форми більше ніде не використовується.
+      unawaited(_uploads.discard(replaced));
+    }
+    _newUploads.add(stored.url);
     setState(() {
       if (receipt) {
-        _receipt =
-            'receipt_${slug(_store.text.isEmpty ? 'магазин' : _store.text)}_$date.pdf';
+        _receipt = stored.fileName;
+        _receiptUrl = stored.url;
       } else {
-        _warranty =
-            'warranty_${slug(_product.text.isEmpty ? 'товар' : _product.text)}_${_months}m.jpg';
+        _warranty = stored.fileName;
+        _warrantyUrl = stored.url;
       }
     });
   }
 
-  void _camera() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Камера доступна лише на мобільних пристроях'),
-      ),
+  Future<void> _camera({required bool receipt}) async {
+    final String? uid = context.read<PurchasesController>().userId;
+    if (uid == null) return;
+    final StoredFile? stored = await _uploads.cameraAndUpload(
+      slot: receipt ? _receiptSlot : _warrantySlot,
+      userId: uid,
+      folder: 'purchases/$_id',
+      kind: PickKind.image,
     );
+    if (stored == null || !mounted) return;
+    final String? replaced = receipt ? _receiptUrl : _warrantyUrl;
+    if (replaced != null && _newUploads.remove(replaced)) {
+      unawaited(_uploads.discard(replaced));
+    }
+    _newUploads.add(stored.url);
+    setState(() {
+      if (receipt) {
+        _receipt = stored.fileName;
+        _receiptUrl = stored.url;
+      } else {
+        _warranty = stored.fileName;
+        _warrantyUrl = stored.url;
+      }
+    });
   }
 
   Future<void> _save() async {
@@ -125,7 +180,7 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
       setState(() => _failureMessage = null);
     }
     final Purchase result = Purchase(
-      id: widget.initial?.id ?? 'p${DateTime.now().microsecondsSinceEpoch}',
+      id: _id,
       productName: _product.text.trim(),
       store: _store.text.trim(),
       category: _category,
@@ -138,6 +193,8 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
       serialNumber: widget.initial?.serialNumber,
       receiptFileName: _receipt,
       warrantyFileName: _warranty,
+      receiptUrl: _receiptUrl,
+      warrantyUrl: _warrantyUrl,
     );
     final PurchasesController controller = context.read<PurchasesController>();
     final bool saved = widget.initial == null
@@ -145,6 +202,14 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
         : await controller.update(result);
     if (!mounted) return;
     if (saved) {
+      _saved = true;
+      // Замінені під час редагування файли прибираємо зі сховища.
+      final Purchase? initial = widget.initial;
+      for (final String? old in [initial?.receiptUrl, initial?.warrantyUrl]) {
+        if (old != null && old != _receiptUrl && old != _warrantyUrl) {
+          unawaited(_uploads.discard(old));
+        }
+      }
       Navigator.of(context).pop(result);
     } else {
       setState(() {
@@ -318,9 +383,10 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
           FeedbackBanner(message: _failureMessage!, isError: true),
           const SizedBox(height: 14),
         ],
-        // Стежимо лише за isSaving, щоб не перебудовувати інші частини форми.
-        Builder(
-          builder: (context) {
+        // Стежимо лише за isSaving і станом завантажень.
+        ListenableBuilder(
+          listenable: _uploads,
+          builder: (context, _) {
             final bool isSaving = context.select<PurchasesController, bool>(
               (controller) => controller.isSaving,
             );
@@ -338,7 +404,7 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
                     )
                   : null,
               expanded: true,
-              onPressed: isSaving ? null : _save,
+              onPressed: isSaving || _uploads.isBusy ? null : _save,
             );
           },
         ),
@@ -377,17 +443,23 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(label, style: AppTextStyles.bodyStrong),
-                  const Text('JPG, PNG або PDF', style: AppTextStyles.caption),
+                  const Text(
+                    'JPG, PNG або PDF · до 10 МБ',
+                    style: AppTextStyles.caption,
+                  ),
                 ],
               ),
             ),
           ],
         ),
         const SizedBox(height: 8),
-        Text(
-          fileName ?? 'Файл не додано',
-          style: AppTextStyles.small,
-          overflow: TextOverflow.ellipsis,
+        ListenableBuilder(
+          listenable: _uploads,
+          builder: (context, _) => _uploadStatus(
+            _uploads.stateOf(receipt ? _receiptSlot : _warrantySlot),
+            fileName,
+            uploaded: (receipt ? _receiptUrl : _warrantyUrl) != null,
+          ),
         ),
         const SizedBox(height: 10),
         Row(
@@ -396,7 +468,7 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
               child: _documentAction(
                 label: 'Камера',
                 icon: Icons.camera_alt_outlined,
-                onPressed: _camera,
+                onPressed: () => _camera(receipt: receipt),
               ),
             ),
             const SizedBox(width: 8),
@@ -404,7 +476,7 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
               child: _documentAction(
                 label: 'Галерея / файл',
                 icon: Icons.folder_open_outlined,
-                onPressed: () => _pickDemoFile(receipt: receipt),
+                onPressed: () => _pickFile(receipt: receipt),
               ),
             ),
           ],
@@ -412,6 +484,49 @@ class _PurchaseFormScreenState extends State<PurchaseFormScreen> {
       ],
     ),
   );
+
+  /// Відображення стану UploadState під зоною документа.
+  Widget _uploadStatus(
+    UploadState state,
+    String? fileName, {
+    required bool uploaded,
+  }) => switch (state) {
+    UploadInProgress(:final fileName, :final progress) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Завантаження $fileName… ${(progress * 100).round()}%',
+          style: AppTextStyles.small,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: 4),
+        LinearProgressIndicator(value: progress),
+      ],
+    ),
+    UploadFailure(:final message) => Text(
+      message,
+      style: AppTextStyles.small.copyWith(color: AppColors.error),
+    ),
+    _ => Row(
+      children: [
+        if (uploaded) ...[
+          const Icon(
+            Icons.cloud_done_outlined,
+            size: 16,
+            color: AppColors.success,
+          ),
+          const SizedBox(width: 6),
+        ],
+        Expanded(
+          child: Text(
+            fileName ?? 'Файл не додано',
+            style: AppTextStyles.small,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    ),
+  };
 
   Widget _twoColumns(Widget left, Widget right) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,

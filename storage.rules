@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// ЛР6: правила Firebase Storage.
+// Файли зберігаються лише в теці власника users/{uid}/...;
+// корінь bucket та чужі теки недоступні.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function sizeBelow(mb) {
+      return request.resource.size < mb * 1024 * 1024;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/(jpeg|png)');
+    }
+
+    function isDocument() {
+      return isImage() || request.resource.contentType == 'application/pdf';
+    }
+
+    function isMedia() {
+      return isImage() || request.resource.contentType.matches('video/(mp4|quicktime)');
+    }
+
+    // Фото профілю: лише JPG/PNG до 5 МБ.
+    match /users/{uid}/profile/{fileName} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isImage() && sizeBelow(5);
+    }
+
+    // Чеки та гарантійні талони: JPG/PNG/PDF до 10 МБ.
+    match /users/{uid}/purchases/{purchaseId}/{fileName} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isDocument() && sizeBelow(10);
+    }
+
+    // Фото / відео дефекту: JPG/PNG/MP4/MOV до 50 МБ.
+    match /users/{uid}/claims/{claimId}/{fileName} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isMedia() && sizeBelow(50);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

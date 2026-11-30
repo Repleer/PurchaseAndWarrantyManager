@@ -14,6 +14,8 @@ import 'package:warranty_and_purchase_manager/core/features/purchases/domain/pur
 import 'package:warranty_and_purchase_manager/core/routes/app_router.dart';
 import 'package:warranty_and_purchase_manager/core/routes/app_routes.dart';
 
+import '../../helpers/fake_storage.dart';
+
 void main() {
   Future<PurchasesController> start(WidgetTester tester) async {
     await tester.binding.setSurfaceSize(const Size(1440, 988));
@@ -34,6 +36,9 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(
+            picker: FakeFilePickerService(fakePickedFile('чек_тест.pdf')),
+          ),
           ChangeNotifierProvider<PurchasesController>.value(value: controller),
           ChangeNotifierProvider<ClaimsController>.value(value: claims),
           Provider<WarrantyVerificationService>.value(value: verification),
@@ -67,13 +72,18 @@ void main() {
     await tester.enterText(find.byType(TextFormField).at(3), '1200');
     await tester.tap(find.text('Галерея / файл').first);
     await tester.pumpAndSettle();
-    expect(find.textContaining('receipt_тестовий_магазин_'), findsOneWidget);
+    // ЛР6: файл обирається й завантажується у (фейкове) хмарне сховище.
+    expect(find.text('чек_тест.pdf'), findsOneWidget);
     await tester.tap(find.text('Зберегти'));
     await tester.pumpAndSettle();
     expect(find.text('Покупку додано'), findsOneWidget);
+    final Purchase created = controller.items.firstWhere(
+      (item) => item.productName == 'Тестовий товар',
+    );
+    expect(created.receiptFileName, 'чек_тест.pdf');
     expect(
-      controller.items.any((item) => item.productName == 'Тестовий товар'),
-      isTrue,
+      created.receiptUrl,
+      'https://storage.test/users/u1/purchases/${created.id}/чек_тест.pdf',
     );
   });
 
@@ -201,8 +211,13 @@ void main() {
       )..bindUser('u1');
       addTearDown(controller.dispose);
       await tester.pumpWidget(
-        ChangeNotifierProvider<PurchasesController>.value(
-          value: controller,
+        MultiProvider(
+          providers: [
+            ...fakeStorageProviders(),
+            ChangeNotifierProvider<PurchasesController>.value(
+              value: controller,
+            ),
+          ],
           child: MaterialApp(
             onGenerateRoute: AppRouter.onGenerateRoute,
             home: Builder(

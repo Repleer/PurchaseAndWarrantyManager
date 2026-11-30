@@ -5,6 +5,7 @@ enum PurchaseCategory {
   computers("Комп'ютери"),
   phones('Телефони'),
   furniture('Меблі'),
+  clothing('Одяг'),
   other('Інше');
 
   const PurchaseCategory(this.label);
@@ -35,6 +36,8 @@ class Purchase {
     this.serialNumber,
     this.receiptFileName,
     this.warrantyFileName,
+    this.receiptUrl,
+    this.warrantyUrl,
   });
 
   final String id;
@@ -48,6 +51,12 @@ class Purchase {
   final String? serialNumber;
   final String? receiptFileName;
   final String? warrantyFileName;
+
+  /// Посилання на файл чека у Firebase Storage (ЛР6).
+  final String? receiptUrl;
+
+  /// Посилання на гарантійний документ у Firebase Storage (ЛР6).
+  final String? warrantyUrl;
 
   /// Додає календарні місяці, зберігаючи кінець коротшого місяця.
   DateTime get warrantyUntil {
@@ -92,6 +101,8 @@ class Purchase {
     Object? serialNumber = _unset,
     Object? receiptFileName = _unset,
     Object? warrantyFileName = _unset,
+    Object? receiptUrl = _unset,
+    Object? warrantyUrl = _unset,
   }) => Purchase(
     id: id ?? this.id,
     productName: productName ?? this.productName,
@@ -110,6 +121,12 @@ class Purchase {
     warrantyFileName: identical(warrantyFileName, _unset)
         ? this.warrantyFileName
         : warrantyFileName as String?,
+    receiptUrl: identical(receiptUrl, _unset)
+        ? this.receiptUrl
+        : receiptUrl as String?,
+    warrantyUrl: identical(warrantyUrl, _unset)
+        ? this.warrantyUrl
+        : warrantyUrl as String?,
   );
 
   /// Перетворює покупку на JSON-сумісну мапу.
@@ -125,6 +142,8 @@ class Purchase {
     'serialNumber': serialNumber,
     'receiptFileName': receiptFileName,
     'warrantyFileName': warrantyFileName,
+    'receiptUrl': receiptUrl,
+    'warrantyUrl': warrantyUrl,
   };
 
   /// Відновлює покупку з JSON-сумісної мапи.
@@ -140,6 +159,8 @@ class Purchase {
     serialNumber: json['serialNumber'] as String?,
     receiptFileName: json['receiptFileName'] as String?,
     warrantyFileName: json['warrantyFileName'] as String?,
+    receiptUrl: json['receiptUrl'] as String?,
+    warrantyUrl: json['warrantyUrl'] as String?,
   );
 
   @override
@@ -156,7 +177,9 @@ class Purchase {
           notes == other.notes &&
           serialNumber == other.serialNumber &&
           receiptFileName == other.receiptFileName &&
-          warrantyFileName == other.warrantyFileName;
+          warrantyFileName == other.warrantyFileName &&
+          receiptUrl == other.receiptUrl &&
+          warrantyUrl == other.warrantyUrl;
 
   @override
   int get hashCode => Object.hash(
@@ -171,5 +194,7 @@ class Purchase {
     serialNumber,
     receiptFileName,
     warrantyFileName,
+    receiptUrl,
+    warrantyUrl,
   );
 }

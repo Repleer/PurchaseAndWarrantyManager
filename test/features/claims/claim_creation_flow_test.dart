@@ -14,6 +14,8 @@ import 'package:warranty_and_purchase_manager/core/features/claims/domain/claim.
 import 'package:warranty_and_purchase_manager/core/routes/app_router.dart';
 import 'package:warranty_and_purchase_manager/core/routes/app_routes.dart';
 
+import '../../helpers/fake_storage.dart';
+
 void main() {
   Future<ClaimsController> start(WidgetTester tester) async {
     await tester.binding.setSurfaceSize(const Size(1440, 988));
@@ -33,6 +35,9 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(
+            picker: FakeFilePickerService(fakePickedFile('дефект.jpg')),
+          ),
           ChangeNotifierProvider<PurchasesController>.value(value: purchases),
           ChangeNotifierProvider<ClaimsController>.value(value: claims),
           Provider<WarrantyVerificationService>.value(value: verification),
@@ -79,7 +84,9 @@ void main() {
         find.byType(TextFormField).last,
         'Не повертається на зарядну станцію після прибирання.',
       );
+      // ЛР6: кожне натискання обирає файл і завантажує його у сховище.
       await tester.tap(find.text('Галерея / файл'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Галерея / файл'));
       await tester.pumpAndSettle();
       expect(find.text('Додано 2 файли'), findsOneWidget);
@@ -95,6 +102,10 @@ void main() {
       expect(find.text('Звернення успішно надіслано'), findsOneWidget);
       expect(claims.totalCount, 6);
       expect(claims.items.last.number, 'ГВ-${DateTime.now().year}-011');
+      expect(
+        claims.items.last.attachments.first.url,
+        startsWith('https://storage.test/users/u1/claims/'),
+      );
     },
   );
 
@@ -198,6 +209,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ...fakeStorageProviders(),
           ChangeNotifierProvider<PurchasesController>.value(value: purchases),
           ChangeNotifierProvider<ClaimsController>.value(value: claims),
           Provider<WarrantyVerificationService>.value(value: verification),
