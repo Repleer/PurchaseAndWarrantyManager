@@ -31,30 +31,45 @@ class PushNotificationService {
       );
 
   Future<void> initialize() async {
-    await FirebaseMessaging.instance.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-    await _local.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-        iOS: DarwinInitializationSettings(),
-        macOS: DarwinInitializationSettings(),
-      ),
-      onDidReceiveNotificationResponse: _onLocalNotification,
-    );
+    try {
+      final bool isMobile =
+          !kIsWeb &&
+          {
+            TargetPlatform.android,
+            TargetPlatform.iOS,
+          }.contains(defaultTargetPlatform);
+      if (isMobile) {
+        await FirebaseMessaging.instance.requestPermission(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+        await FirebaseMessaging.instance
+            .setForegroundNotificationPresentationOptions(
+              alert: true,
+              badge: true,
+              sound: true,
+            );
+      }
+      await _local.initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          iOS: DarwinInitializationSettings(),
+          macOS: DarwinInitializationSettings(),
+        ),
+        onDidReceiveNotificationResponse: _onLocalNotification,
+      );
 
-    await _local
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.createNotificationChannel(_channel);
+      await _local
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.createNotificationChannel(_channel);
+    } catch (error) {
+      debugPrint(
+        'Push-ініціалізація недоступна на поточній платформі: $error',
+      );
+    }
 
     _foregroundSubscription =
         FirebaseMessaging.onMessage.listen(_showForeground);
@@ -70,11 +85,22 @@ class PushNotificationService {
     await _tokenSubscription?.cancel();
     _tokenSubscription = null;
     if (user == null) return;
-    final String? token = await FirebaseMessaging.instance.getToken();
-    if (token != null) await _saveToken(user.uid, token);
-    _tokenSubscription = FirebaseMessaging.instance.onTokenRefresh.listen(
-      (token) => unawaited(_saveToken(user.uid, token)),
-    );
+    final bool isMobile =
+        !kIsWeb &&
+        {
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+        }.contains(defaultTargetPlatform);
+    if (!isMobile) return;
+    try {
+      final String? token = await FirebaseMessaging.instance.getToken();
+      if (token != null) await _saveToken(user.uid, token);
+      _tokenSubscription = FirebaseMessaging.instance.onTokenRefresh.listen(
+        (token) => unawaited(_saveToken(user.uid, token)),
+      );
+    } catch (error) {
+      debugPrint('Не вдалося зареєструвати FCM-токен пристрою: $error');
+    }
   }
 
   Future<void> _saveToken(String uid, String token) async {

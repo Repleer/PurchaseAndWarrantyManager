@@ -5,6 +5,7 @@ import 'package:warranty_and_purchase_manager/core/routes/app_router.dart';
 import 'package:warranty_and_purchase_manager/core/core.dart';
 import 'package:warranty_and_purchase_manager/core/features/auth/presentation/auth_gate.dart';
 import 'package:warranty_and_purchase_manager/core/theme/theme_controller.dart';
+import 'package:warranty_and_purchase_manager/core/config/app_config.dart';
 
 
 /// Кореневий віджет застосунку «Менеджер гарантій і покупок».
@@ -19,7 +20,7 @@ class WarrantyManagerApp extends StatelessWidget {
     final bool isDark = context.watch<ThemeController>().isDark;
     return MaterialApp(
       navigatorKey: navigatorKey,
-      title: 'Менеджер гарантій і покупок',
+      title: AppConfig.displayName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

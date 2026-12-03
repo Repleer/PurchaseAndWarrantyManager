@@ -12,11 +12,11 @@
 | Сховище покупок і звернень | JSON-файли на пристрої (`path_provider`) | **Cloud Firestore** `users/{uid}/purchases`, `users/{uid}/claims` + вбудований офлайн-кеш |
 | Профіль | лише Firebase Auth + кеш у SharedPreferences | + документ `users/{uid}` у Firestore |
 | Категорії | лише `enum` | колекція `categories` + локальний довідник як запасний варіант |
-| Чеки / гарантійні талони | імітація: генерувалась лише назва файлу | **реальний вибір файлу** (`file_picker`) → **Firebase Storage** → URL у документі покупки, прев'ю через `Image.network` |
-| Фото / відео дефекту | імітація | реальне завантаження у Storage, мініатюри з мережі |
-| Фото профілю | лише HTTPS-посилання | + «Завантажити з пристрою» → Storage → `photoURL` |
+| Чеки / гарантійні талони | імітація: генерувалась лише назва файлу | **реальний вибір файлу** (`file_picker`) → **Supabase Storage** → URL у документі покупки, прев'ю через `Image.network` |
+| Фото / відео дефекту | імітація | реальне завантаження у Supabase Storage, мініатюри з мережі |
+| Фото профілю | лише HTTPS-посилання | + «Завантажити з пристрою» → Supabase Storage → `photoURL` |
 | Номер звернення | максимум із локального файлу + 1 | **транзакція** над лічильником `users/{uid}/meta/counters` |
-| Правила доступу | — | `firestore.rules`, `storage.rules` (лише власник, валідація полів, типів і розміру файлів) |
+| Правила доступу | — | `firestore.rules` (лише власник, валідація полів); Supabase Storage policies (лише власник через Firebase JWT) |
 | Тести | 97 | **109+** (усі проходять), `flutter analyze` — без зауважень |
 
 Менеджер стану не змінювався: як і в ЛР5 — **Provider + ChangeNotifier**. Для завантаження файлів додано окремий контролер `FileUploadController` з ієрархією станів у стилі BLoC (`UploadIdle → UploadInProgress → UploadSuccess / UploadFailure`).
@@ -32,9 +32,9 @@
 | Вимога ЛР2 | Що є в коді | Відповідність |
 |---|---|---|
 | ФВ-1 Реєстрація, вхід (email/Google), відновлення пароля | `auth/…` — `FirebaseAuthRepository`, `AuthController`, екрани входу, реєстрації, «Забули пароль?», Google-вхід | ✅ повністю |
-| ФВ-2 Профіль: зміна пароля, оновлення фото | зміна пароля з повторною автентифікацією (ЛР4); завантаження фото у Firebase Storage; додано світлу й темну тему | ✅ повністю |
+| ФВ-2 Профіль: зміна пароля, оновлення фото | зміна пароля з повторною автентифікацією (ЛР4); завантаження фото у Supabase Storage; додано світлу й темну тему | ✅ повністю |
 | ФВ-3 CRUD покупок «у хмарній та локальній БД» | до ЛР6 — лише локальні JSON; тепер Firestore + офлайн-кеш Firestore | ✅ після ЛР6 |
-| ФВ-4 Медіа чеків і гарантій, кнопки «Камера» / «Галерея / файл», завантаження у Storage, URL в об'єкті покупки, зум і повноекранний режим | реалізовано вибір файлу та зйомку камерою, Storage, URL, мережеве прев'ю, `InteractiveViewer`; PDF показується іконкою й посиланням | ✅ повністю для зображень; PDF не вбудований переглядач |
+| ФВ-4 Медіа чеків і гарантій, кнопки «Камера» / «Галерея / файл», завантаження у Storage, URL в об'єкті покупки, зум і повноекранний режим | реалізовано вибір файлу та зйомку камерою, Supabase Storage, URL, мережеве прев'ю, `InteractiveViewer`; PDF показується іконкою й посиланням | ✅ повністю для зображень; PDF не вбудований переглядач |
 | ФВ-5 Push-сповіщення 30/7/1 день, блок «Гарантії, що закінчуються незабаром», банер «Відкрито зі сповіщення…» | блок на головній є; Scheduled Cloud Function перевіряє пороги; FCM-токени зберігаються у Firestore; клієнт показує foreground-сповіщення й перехід до деталей із банером | ✅ повністю |
 | ФВ-6 Подання звернення (з деталей покупки або «Нове звернення» → «Вибір покупки»), фото/відео, номер, статус «На розгляді», тост, перехід на «Деталі звернення» | усе є; фото/відео тепер справжні у Storage | ✅ |
 | ФВ-7 Перевірка автентичності гарантії | `WarrantyVerificationService` + `WarrantyCheckController` + діалог успіх/помилка | ✅ (перевірка на клієнті, див. завдання 2) |
@@ -74,9 +74,9 @@
 | № | Назва вимоги | Статус виконання |
 |---|---|---|
 | ФВ-1 | Реєстрація, авторизація та відновлення пароля | Виконано в лаб №4 |
-| ФВ-2 | Керування профілем (зміна пароля, фото) | Зміна пароля — лаб №4; завантаження фото у Firebase Storage та профіль у Firestore — **лаб №6** |
+| ФВ-2 | Керування профілем (зміна пароля, фото) | Зміна пароля — лаб №4; завантаження фото у Supabase Storage та профіль у Firestore — **лаб №6** |
 | ФВ-3 | CRUD покупок і гарантій | Інтерфейс і стан — лаб №5; хмарна БД Firestore + офлайн-синхронізація — **лаб №6** |
-| ФВ-4 | Робота з медіафайлами (чеки, гарантії) | Перегляд і зум — лаб №5; вибір файлу та Firebase Storage — **лаб №6**; камера — не виконано (див. завдання 2) |
+| ФВ-4 | Робота з медіафайлами (чеки, гарантії) | Перегляд і зум — лаб №5; вибір файлу та Supabase Storage — **лаб №6**; камера реалізована |
 | ФВ-5 | Сповіщення про закінчення гарантії | Блок «Гарантії, що закінчуються незабаром» — лаб №5; push-сповіщення — **не виконано** (див. завдання 2) |
 | ФВ-6 | Подання гарантійного звернення | Лаб №5; збереження у Firestore і медіа у Storage — **лаб №6** |
 | ФВ-7 | Перевірка автентичності гарантії | Виконано в лаб №5 (клієнтська перевірка) |
@@ -87,7 +87,7 @@
 1. **Push-сповіщення (ФВ-5)** — реалізовано повністю. Scheduled Cloud Function щодня перевіряє дату завершення покупок і пороги 30/7/1 день, записує `users/{uid}/notifications/{id}` і надсилає FCM кожному пристрою з `users/{uid}/devices`. Клієнт отримує/показує foreground-сповіщення та відкриває екран деталей із банером «Відкрито зі сповіщення…».
 2. **Зміна статусу звернення продавцем / сервісом (ФВ-8: «В роботі», «Вирішено»)** — виняток 2b. Статус змінює інша сторона (продавець), а не власник звернення, тож це потребує серверної логіки або адмін-панелі. У застосунку користувач бачить статус і історію.
 3. **Перевірка автентичності гарантії (ФВ-7)** реалізована на клієнті (звірка серійного номера, дати чека та терміну з даними покупки). Перевірка в зовнішній базі виробника потребувала б Cloud Functions / API — виняток 2b.
-4. **Кнопка «Камера» (ФВ-4, ФВ-6)** — реалізовано через `image_picker`. Однаковий `FileUploadController` завантажує фото з камери в Firebase Storage і повертає URL. На платформах, де камера недоступна або системна авторизація відхилена, UI показує стан помилки.
+4. **Кнопка «Камера» (ФВ-4, ФВ-6)** — реалізовано через `image_picker`. Однаковий `FileUploadController` завантажує фото з камери в Supabase Storage і повертає URL. На платформах, де камера недоступна або системна авторизація відхилена, UI показує стан помилки.
 
 ---
 
@@ -208,16 +208,9 @@ match /categories/{categoryId} {
 
 Правила перевірені командою `firebase deploy --only firestore:rules --dry-run` → `rules file firestore.rules compiled successfully`.
 
-### 5.2 Storage Rules (`storage.rules`)
+### 5.2 Storage access policies
 
-| Шлях | Хто | Що дозволено |
-|---|---|---|
-| `users/{uid}/profile/{file}` | лише власник | JPG/PNG, < 5 МБ |
-| `users/{uid}/purchases/{purchaseId}/{file}` | лише власник | JPG/PNG/PDF, < 10 МБ |
-| `users/{uid}/claims/{claimId}/{file}` | лише власник | JPG/PNG/MP4/MOV, < 50 МБ |
-| усе інше (зокрема корінь bucket) | ніхто | — |
-
-Тип перевіряється за `request.resource.contentType`, тому клієнт обов'язково передає `SettableMetadata(contentType: …)` (див. `PickedFile.contentType`). Ті самі обмеження продубльовано на клієнті в `PickKind` — користувач отримує зрозуміле повідомлення ще до завантаження.
+Поточне файлове сховище — Supabase Storage. Bucket `warranty-files` є public для показу постійних URL; insert/update/delete мають бути обмежені Supabase RLS policies через Firebase third-party JWT і UID у `users/{uid}/...`. MIME та максимальний розмір файлу перевіряються застосунком до завантаження. Файл `storage.rules` залишився від попереднього Firebase Storage варіанта і більше не використовується.
 
 ### 5.3 Конфігурація
 - `firebase.json` — додано секції `firestore` (rules + indexes) і `storage` (rules).
@@ -233,7 +226,7 @@ match /categories/{categoryId} {
 | Пакет | Навіщо |
 |---|---|
 | `cloud_firestore` | хмарна БД |
-| `firebase_storage` | хмарне файлове сховище |
+| `supabase_flutter` | хмарне файлове сховище (Supabase Storage) із Firebase ID token як third-party JWT |
 | `file_picker` | вибір файлу з диска / галереї на всіх платформах |
 | `fake_cloud_firestore` (dev) | юніт-тести репозиторіїв без мережі |
 
@@ -258,7 +251,7 @@ macOS: у `DebugProfile.entitlements` і `Release.entitlements` додано `co
 | `ClaimRepository` | `FirestoreClaimRepository` | `lib/core/features/claims/data/firestore_claim_repository.dart` |
 | `UserProfileRepository` | `FirestoreUserProfileRepository` | `lib/core/features/profile/data/user_profile_repository.dart` |
 | `CategoryRepository` | `FirestoreCategoryRepository` | `lib/core/features/categories/data/category_repository.dart` |
-| `FileStorageRepository` | `FirebaseFileStorageRepository` | `lib/core/features/storage/data/file_storage_repository.dart` |
+| `FileStorageRepository` | `SupabaseFileStorageRepository` | `lib/core/features/storage/data/supabase_file_storage_repository.dart` |
 | `FilePickerService` | `PlatformFilePickerService` | `lib/core/features/storage/data/file_picker_service.dart` |
 
 Приклад (скорочено):
@@ -357,9 +350,11 @@ final ClaimRepository claimRepository = FirestoreClaimRepository(
 
 ---
 
-## 9. Завдання 8 — хмарне файлове сховище (Firebase Storage)
+## 9. Завдання 8 — хмарне файлове сховище (Supabase Storage)
 
 ### 9.1 Структура bucket
+
+Файли завантажуються у Supabase Storage bucket `warranty-files`.
 
 ```
 users/{uid}/profile/{ts}_{name}                  фото профілю
@@ -369,6 +364,20 @@ users/{uid}/claims/{claimId}/{ts}_{name}         фото / відео дефе�
 Файли ніколи не кладуться в корінь bucket. Префікс-мітка часу запобігає перезапису файлів з однаковою назвою; назва «очищується» від небезпечних символів.
 
 ### 9.2 Репозиторій
+
+Реалізація `SupabaseFileStorageRepository` зберігає контракт `FileStorageRepository`; DI у `main.dart` підмінено одним рядком. URL генерується як публічне посилання bucket, тож UI з Firebase-моделями не змінювався.
+
+Клієнт створюється ліниво з `SUPABASE_URL` і `SUPABASE_ANON_KEY` compile-time значень, а Firebase ID token передається Supabase як third-party access token:
+
+```dart
+SupabaseClient(
+  supabaseUrl,
+  supabaseAnonKey,
+  accessToken: () => FirebaseAuth.instance.currentUser?.getIdToken(),
+);
+```
+
+Для захисту файлів Firebase-проєкт потрібно під'єднати у Supabase Dashboard як third-party Firebase Auth provider; політики Storage перевіряють UID у шляху `users/{uid}/...`.
 
 ```dart
 abstract interface class FileStorageRepository {
@@ -382,9 +391,9 @@ abstract interface class FileStorageRepository {
 }
 ```
 
-`FirebaseFileStorageRepository.upload` → `ref.putData(bytes, SettableMetadata(contentType, customMetadata: {originalName}))`, прогрес із `task.snapshotEvents`, після завершення — `ref.getDownloadURL()`. `deleteByUrl` — через `refFromURL(url).delete()`; відсутній файл і «чужі» URL (демо-дані) ігноруються.
+`SupabaseFileStorageRepository.upload` → `uploadBinary(path, bytes, FileOptions(contentType, metadata))`, після завершення — `getPublicUrl(path)`. `deleteByUrl` витягує шлях із URL bucket і викликає `remove`; URL інших сховищ ігноруються. API цього SDK не надає потік upload-progress для binary upload, тому контракт збережено, а інтерфейс отримує 0% і 100% на початку/завершенні.
 
-Використано `putData` (байти), а не `putFile`, бо він однаково працює на всіх платформах, зокрема Web.
+Завантаження виконується через Supabase `uploadBinary`, отже один і той самий шлях працює на платформах із `Uint8List`. Поточний Storage API не надає upload-progress stream; контролер отримує 0% до запиту та 100% після його завершення.
 
 ### 9.3 Менеджер стану завантаження — `FileUploadController`
 
@@ -562,7 +571,7 @@ final StoredFile? stored = await uploads.cameraAndUpload(
 );
 ```
 
-На платформах із нативною камерою фото завантажується у Firebase Storage; якщо камера недоступна або дозвіл відхилено, менеджер стану переходить у `UploadFailure`.
+На платформах із нативною камерою фото завантажується у Supabase Storage; якщо камера недоступна або дозвіл відхилено, менеджер стану переходить у `UploadFailure`.
 
 ## 14. Світла і темна теми
 
@@ -599,13 +608,51 @@ themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
    firebase deploy --only firestore:rules
    ```
    До розгортання діють правила за замовчуванням, і застосунок отримуватиме `permission-denied`.
-2. **Storage.** Наразі **не налаштований** (`Firebase Storage has not been set up`). Відкрийте *Console → Storage → Get started*, оберіть регіон, потім:
+2. **Supabase Storage.** Створіть безкоштовний Supabase-проєкт, bucket `warranty-files` і налаштуйте Firebase як third-party Auth provider у Supabase. Для запуску передайте URL і publishable/anon key:
    ```bash
-   firebase deploy --only storage
+   flutter run -d macos \
+     --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
+     --dart-define=SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
    ```
-   Для нових проєктів Firebase Storage може вимагати тарифу **Blaze** (є безкоштовна квота). Якщо його не підключати — методичка дозволяє **Supabase Storage** (варіант 8b): достатньо написати `SupabaseFileStorageRepository implements FileStorageRepository` і підмінити один рядок у `main.dart`.
+   Не передавайте `service_role` key у клієнтський застосунок. Bucket має бути public, оскільки URL зберігається у Firestore і використовується напряму `Image.network`. Запис/видалення все одно мають бути обмежені RLS policy, що звіряє `auth.jwt()->>'sub'` з UID у шляху `users/{uid}/...`.
+   Додайте політики у Supabase SQL Editor:
+   ```sql
+   create policy "firebase users upload own objects"
+   on storage.objects for insert to anon, authenticated
+   with check (
+     bucket_id = 'warranty-files'
+     and (storage.foldername(name))[1] = 'users'
+     and (auth.jwt()->>'sub') is not null
+     and (storage.foldername(name))[2] = (auth.jwt()->>'sub')
+   );
+
+   create policy "firebase users update own objects"
+   on storage.objects for update to anon, authenticated
+   using (
+     bucket_id = 'warranty-files'
+     and (storage.foldername(name))[1] = 'users'
+     and (auth.jwt()->>'sub') is not null
+     and (storage.foldername(name))[2] = (auth.jwt()->>'sub')
+   )
+   with check (
+     bucket_id = 'warranty-files'
+     and (storage.foldername(name))[1] = 'users'
+     and (auth.jwt()->>'sub') is not null
+     and (storage.foldername(name))[2] = (auth.jwt()->>'sub')
+   );
+
+   create policy "firebase users delete own objects"
+   on storage.objects for delete to anon, authenticated
+   using (
+     bucket_id = 'warranty-files'
+     and (storage.foldername(name))[1] = 'users'
+     and (auth.jwt()->>'sub') is not null
+     and (storage.foldername(name))[2] = (auth.jwt()->>'sub')
+   );
+   ```
+   Оскільки bucket публічний, будь-хто, хто має URL, може переглянути файл. Не використовуйте такий режим для чутливих документів у production.
 3. **Категорії (необов'язково).** Створіть колекцію `categories` з документами з `firebase/seed/categories.json` (id документа = `id`). Поки колекція порожня, застосунок використовує локальний довідник.
-4. **Скріншоти для звіту:** вкладки *Firestore → Data* (колекції та підколекції), *Firestore → Rules*, *Storage → Files* (теки `users/{uid}/…`), *Storage → Rules*, форма покупки з прогресом завантаження, деталі покупки з фото чека.
+4. **Скріншоти для звіту:** вкладки *Firestore → Data* (колекції та підколекції), *Firestore → Rules*, *Supabase → Storage → Files* (теки `users/{uid}/…`), *Supabase → Policies*, форма покупки з індикатором завантаження, деталі покупки з фото чека.
 
 ---
 
@@ -627,7 +674,8 @@ themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
 | `lib/core/features/categories/data/category_repository.dart` | довідник категорій |
 | `lib/core/features/storage/domain/picked_file.dart` | обраний файл, `PickKind`, MIME-типи |
 | `lib/core/features/storage/domain/stored_file.dart` | завантажений файл |
-| `lib/core/features/storage/data/file_storage_repository.dart` | Firebase Storage |
+| `lib/core/features/storage/data/file_storage_repository.dart` | контракт і попередній Firebase Storage adapter |
+| `lib/core/features/storage/data/supabase_file_storage_repository.dart` | реалізація `FileStorageRepository` для Supabase Storage |
 | `lib/core/features/storage/data/file_picker_service.dart` | вибір файлу через `file_picker` |
 | `lib/core/features/storage/application/file_upload_controller.dart` | менеджер стану завантаження |
 | `firestore.rules`, `storage.rules`, `firestore.indexes.json`, `.firebaserc` | правила та конфігурація Firebase CLI |
@@ -638,7 +686,7 @@ themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
 
 | Файл | Зміна |
 |---|---|
-| `pubspec.yaml` / `pubspec.lock` | `cloud_firestore`, `firebase_storage`, `file_picker`, dev: `fake_cloud_firestore` |
+| `pubspec.yaml` / `pubspec.lock` | `cloud_firestore`, `firebase_storage` (старий backend-адаптер), `supabase_flutter`, `file_picker`, dev: `fake_cloud_firestore` |
 | `firebase.json` | секції `firestore` і `storage` |
 | `macos/Runner/*.entitlements` | доступ до файлів, обраних користувачем |
 | `lib/main.dart` | Firestore з офлайн-кешем, нові репозиторії та провайдери Storage, перенесення даних ЛР5 |

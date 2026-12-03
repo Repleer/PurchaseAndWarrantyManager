@@ -49,6 +49,7 @@ dependencies:
   firebase_messaging: ^16.7.1
   flutter_local_notifications: ^23.0.4
   image_picker: ^1.2.4
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:
