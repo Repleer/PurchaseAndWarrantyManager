@@ -32,6 +32,12 @@ jobs:
         run: flutter test
 
       - name: Build production macOS app
+        # This job publishes a downloadable build artifact, not an Apple-signed
+        # release. Disable signing so Xcode does not require a provisioning profile.
+        env:
+          CODE_SIGNING_ALLOWED: 'NO'
+          CODE_SIGNING_REQUIRED: 'NO'
+          CODE_SIGN_IDENTITY: ''
         run: >-
           flutter build macos --release
           --dart-define=APP_ENV=production
