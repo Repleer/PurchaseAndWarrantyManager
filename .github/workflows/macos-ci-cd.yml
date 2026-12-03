@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   verify-and-build:
-    runs-on: macos-latest
+    # macos-latest currently resolves to ARM64; use Intel while GitHub reports
+    # capacity constraints for ARM64 hosted runners.
+    runs-on: macos-15-intel
     steps:
       - name: Get source code
         uses: actions/checkout@v4
