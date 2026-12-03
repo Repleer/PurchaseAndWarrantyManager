@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:warranty_and_purchase_manager/core/core.dart';
 import 'package:warranty_and_purchase_manager/core/features/auth/presentation/forgot_password_screen.dart';
 import 'package:warranty_and_purchase_manager/core/features/auth/presentation/google_account_screen.dart';

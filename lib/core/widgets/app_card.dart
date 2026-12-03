@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:warranty_and_purchase_manager/core/core.dart';
 
 /// Біла картка з рамкою та м’якою тінню (контейнер форм і секцій).
