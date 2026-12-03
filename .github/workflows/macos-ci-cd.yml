@@ -1,0 +1,53 @@
+name: macOS CI/CD
+
+on:
+  push:
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-build:
+    runs-on: macos-latest
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze
+
+      - name: Run automated tests
+        run: flutter test
+
+      - name: Build production macOS app
+        run: >-
+          flutter build macos --release
+          --dart-define=APP_ENV=production
+          --dart-define=APP_DISPLAY_NAME='Менеджер гарантій і покупок'
+          --dart-define=ENABLE_LOGGING=false
+
+      - name: Archive macOS app
+        run: >-
+          ditto -c -k --sequesterRsrc --keepParent
+          build/macos/Build/Products/Release/warranty_and_purchase_manager.app
+          build/macos/Build/Products/Release/warranty_and_purchase_manager-macos.zip
+
+      - name: Upload downloadable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: warranty-and-purchase-manager-macos
+          path: build/macos/Build/Products/Release/warranty_and_purchase_manager-macos.zip
+          if-no-files-found: error
+          retention-days: 14

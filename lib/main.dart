@@ -5,7 +5,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -28,6 +27,7 @@ import 'package:warranty_and_purchase_manager/core/features/categories/data/cate
 import 'package:warranty_and_purchase_manager/core/features/profile/data/user_profile_repository.dart';
 import 'package:warranty_and_purchase_manager/core/features/storage/data/file_picker_service.dart';
 import 'package:warranty_and_purchase_manager/core/features/storage/data/file_storage_repository.dart';
+import 'package:warranty_and_purchase_manager/core/features/storage/data/supabase_file_storage_repository.dart';
 import 'package:warranty_and_purchase_manager/core/features/claims/data/warranty_verification_service.dart';
 import 'package:warranty_and_purchase_manager/core/features/profile/application/profile_controller.dart';
 import 'package:warranty_and_purchase_manager/core/features/profile/data/profile_cache.dart';
@@ -37,6 +37,7 @@ import 'package:warranty_and_purchase_manager/core/data/json_file_store.dart';
 import 'package:warranty_and_purchase_manager/core/theme/theme_controller.dart';
 import 'package:warranty_and_purchase_manager/core/features/notifications/data/push_notification_service.dart';
 import 'package:warranty_and_purchase_manager/firebase_options.dart';
+import 'package:warranty_and_purchase_manager/core/config/app_config.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -72,7 +73,8 @@ Future<void> main() async {
     FirebaseAnalytics.instance,
   );
   final JsonFileStore fileStore = JsonFileStore();
-  if (kDebugMode) {
+  if (kDebugMode && AppConfig.enableLogging) {
+    debugPrint('Середовище застосунку: ${AppConfig.environment}');
     final String basePath = (await fileStore.baseDirectory()).path;
     debugPrint('Каталог локальних даних: $basePath/users');
   }
@@ -102,17 +104,15 @@ Future<void> main() async {
   final CategoryRepository categoryRepository = FirestoreCategoryRepository(
     firestore,
   );
-  // ЛР6: Firebase Storage для чеків, гарантій, медіа звернень і аватарів.
-  final FileStorageRepository fileStorage = FirebaseFileStorageRepository(
-    FirebaseStorage.instance,
-  );
+  final FileStorageRepository fileStorage = SupabaseFileStorageRepository();
   const FilePickerService filePicker = PlatformFilePickerService();
   final WarrantyVerificationService warrantyVerificationService =
       MockWarrantyVerificationService();
   final AppPreferences prefs = await AppPreferences.create();
   final ProfileCache profileCache = SharedPreferencesProfileCache(prefs);
-  final PushNotificationService pushNotifications =
-      PushNotificationService(firestore);
+  final PushNotificationService pushNotifications = PushNotificationService(
+    firestore,
+  );
   await pushNotifications.initialize();
 
   final Widget application = MultiProvider(
