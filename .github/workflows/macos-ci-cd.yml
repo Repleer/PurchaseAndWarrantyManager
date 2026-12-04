@@ -24,6 +24,14 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Install FlutterFire CLI
+        run: |
+          dart pub global activate flutterfire_cli
+          echo "${PUB_CACHE:-$HOME/.pub-cache}/bin" >> "$GITHUB_PATH"
+
+      - name: Verify FlutterFire CLI
+        run: flutterfire --version
+
       - name: Install dependencies
         run: flutter pub get
 
