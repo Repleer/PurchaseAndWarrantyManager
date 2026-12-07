@@ -9,6 +9,7 @@ import 'package:warranty_and_purchase_manager/core/config/app_config.dart';
 
 
 /// Кореневий віджет застосунку «Менеджер гарантій і покупок».
+/// test comment
 class WarrantyManagerApp extends StatelessWidget {
   const WarrantyManagerApp({super.key});
 
